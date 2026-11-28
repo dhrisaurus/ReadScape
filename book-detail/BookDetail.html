@@ -228,10 +228,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- RIGHT: Metadata, Personal Controls, Notes & Quotes, Recommendations -->
         <div class="md:col-span-8 lg:col-span-8 flex flex-col gap-xl">
 
-          <!-- Title & Author -->
+          <!-- Title, Author & Blurb -->
           <div class="flex flex-col gap-xs">
             <h1 id="book-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"></h1>
             <p id="book-author" class="font-headline text-headline-sm text-light-on-surface-variant"></p>
+            <p id="book-description" class="font-body text-body-md text-light-on-surface-variant max-w-prose leading-relaxed pt-xs"></p>
           </div>
 
           <!-- Reading Status, Dates, Rating & Favourite -->
@@ -398,6 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('book-isbn-year').textContent = metaParts.join(' · ');
     document.getElementById('book-title').textContent = book.title;
     document.getElementById('book-author').textContent = book.author;
+    document.getElementById('book-description').textContent = book.description || '';
 
     if (isFriendView && detail.friend) {
       const backLink = document.getElementById('back-link');

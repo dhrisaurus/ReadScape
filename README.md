@@ -26,7 +26,7 @@ ReadScape includes a complete PostgreSQL schema, Row Level Security (RLS) polici
 3. Paste and run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) to create all tables, auth profile triggers, and RLS policies.
 4. Paste and run [`supabase/migrations/002_seed_catalogue.sql`](supabase/migrations/002_seed_catalogue.sql) to seed the 15 genres and initial catalogue books.
 5. Paste and run [`supabase/migrations/003_social_and_subgenres.sql`](supabase/migrations/003_social_and_subgenres.sql) to enable read-only catalogue tags, mutual Friendships, and Reading Rooms (book clubs) with RLS.
-6. Paste and run [`supabase/migrations/004_seed_expanded_catalogue.sql`](supabase/migrations/004_seed_expanded_catalogue.sql) and [`supabase/migrations/005_seed_series_and_subgenres.sql`](supabase/migrations/005_seed_series_and_subgenres.sql) to seed the full 125-book catalogue with series (Harry Potter, Percy Jackson, Rick Riordan), sub-genres, tropes, and secondary genres (e.g. Romantasy).
+6. Paste and run [`supabase/migrations/004_seed_expanded_catalogue.sql`](supabase/migrations/004_seed_expanded_catalogue.sql), [`supabase/migrations/005_seed_series_and_subgenres.sql`](supabase/migrations/005_seed_series_and_subgenres.sql), and [`supabase/migrations/006_seed_more_books_and_blurbs.sql`](supabase/migrations/006_seed_more_books_and_blurbs.sql) to seed the full 184-book catalogue with series (Harry Potter, Percy Jackson, Rick Riordan), sub-genres, tropes, 1–2 line blurbs, and secondary genres (e.g. Romantasy).
 
 ### 2. Configure Public Client Credentials
 1. In your Supabase dashboard, go to **Project Settings → API**.

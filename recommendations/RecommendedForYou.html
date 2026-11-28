@@ -292,6 +292,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-title text-title-lg text-light-on-surface leading-snug text-pretty group-hover:text-light-primary transition-colors duration-state-change">${escapeHtml(book.title)}</span>
               <p class="font-body text-body-sm text-light-on-surface">${escapeHtml(book.author)}</p>
               <span class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(subline)}</span>
+              ${book.description ? `<p class="font-body text-body-sm text-light-outline line-clamp-2">${escapeHtml(book.description)}</p>` : ''}
             </div>
           </a>
 

@@ -247,6 +247,7 @@ globalThis.tailwind.config = {
               <div class="min-w-0">
                 <p class="font-title text-title-lg text-light-on-surface truncate">${escapeHtml(b.title)}</p>
                 <p class="font-body text-body-sm text-light-on-surface-variant truncate">${escapeHtml(b.author)} · ${escapeHtml(b.genre_name)}</p>
+                ${b.description ? `<p class="font-body text-body-sm text-light-outline line-clamp-1">${escapeHtml(b.description)}</p>` : ''}
               </div>
             </div>
             <span class="font-label text-label-md ${isSel ? 'text-light-primary' : 'text-light-outline'} shrink-0">${isSel ? 'Selected ✓' : 'Select'}</span>
