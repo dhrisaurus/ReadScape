@@ -173,8 +173,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
             <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
           </a>
-          <nav aria-label="Primary">
+          <nav aria-label="Primary" class="flex items-center gap-lg">
             <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+            <a href="../friends/Friends.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Reading Rooms</a>
           </nav>
         </div>
 
@@ -200,10 +202,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p id="genre-basis-text" class="font-body text-body-md text-light-on-surface-variant">Loading recommendations from your selected genres…</p>
           </div>
 
-          <a href="../my-library/MyLibrary.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shrink-0">
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Go to My Library</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <select id="rec-subgenre-filter" aria-label="Filter by sub-genre or trope" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="">All sub-genres &amp; tropes</option>
+            </select>
+
+            <a href="../my-library/MyLibrary.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Go to My Library</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
 
         <section aria-label="Genre-based recommendations">
@@ -238,17 +246,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const genreMap = new Map(genres.map(g => [g.id, g.name]));
     const selectedNames = userGenreIds.map(id => genreMap.get(id) || id);
+    const activeComboLabels = Array.from(new Set(recommendations.map(r => r.combo_label).filter(Boolean)));
     document.getElementById('genre-basis-text').textContent = selectedNames.length
-      ? `Based on your selected genres: ${selectedNames.join(', ')}.`
+      ? `Based on ${selectedNames.join(', ')}${activeComboLabels.length ? ` (including ${activeComboLabels.join(', ')})` : ''}.`
       : 'Based on your selected genres.';
+
+    const subgenreSelect = document.getElementById('rec-subgenre-filter');
+    const availableSubgenres = Array.from(
+      new Set(recommendations.flatMap(b => b.tags || []))
+    ).sort((a, b) => a.localeCompare(b));
+    availableSubgenres.forEach(sg => {
+      const opt = document.createElement('option');
+      opt.value = sg;
+      opt.textContent = sg;
+      subgenreSelect.appendChild(opt);
+    });
 
     const grid = document.getElementById('recommendations-grid');
     const emptyEl = document.getElementById('recommendations-empty');
 
-    if (recommendations.length === 0) {
-      emptyEl.classList.remove('hidden');
-    } else {
-      grid.innerHTML = recommendations.map(book => `
+    function renderRecommendations() {
+      const sg = subgenreSelect.value;
+      const items = sg
+        ? recommendations.filter(b => (b.tags || []).includes(sg))
+        : recommendations;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = items.map(book => {
+        const subline = book.combo_label
+          ? book.combo_label
+          : `${book.genre_name}${book.secondary_genre_name ? ` · ${book.secondary_genre_name}` : ''}`;
+        return `
         <article class="book-cover-card flex flex-col gap-sm">
           <a href="${getBookDetailUrl(book.id)}" class="group flex flex-col gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
             <div class="relative aspect-[2/3] w-full overflow-hidden rounded-sm book-cover-shadow transition-transform duration-book-hover ease-book-hover group-hover:-translate-y-1.5 bg-light-surface-container">
@@ -257,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-xs pt-xs">
               <span class="font-title text-title-lg text-light-on-surface leading-snug text-pretty group-hover:text-light-primary transition-colors duration-state-change">${escapeHtml(book.title)}</span>
               <p class="font-body text-body-sm text-light-on-surface">${escapeHtml(book.author)}</p>
-              <span class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(book.genre_name)}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(subline)}</span>
             </div>
           </a>
 
@@ -281,7 +315,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       grid.querySelectorAll('[data-add-book]').forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -291,6 +326,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           btn.disabled = true;
           try {
             await ds.addBookToLibrary(bookId, status);
+            const rec = recommendations.find(b => b.id === bookId);
+            if (rec) {
+              rec.in_library = true;
+              rec.library_status = status;
+            }
             btn.textContent = 'Added ✓';
             btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
             btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
@@ -300,5 +340,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
     }
+
+    subgenreSelect.addEventListener('change', renderRecommendations);
+    renderRecommendations();
   </script>
 </body></html>

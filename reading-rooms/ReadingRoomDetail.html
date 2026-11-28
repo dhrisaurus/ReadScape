@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Reading Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-surface': '#F6ECD4',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+      },
+      borderRadius: { 'xs': '2px', 'sm': '4px', 'DEFAULT': '6px', 'md': '8px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px', '2xl': '48px' },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    .paper-grain { background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0); background-size: 24px 24px; }
+    .book-cover-shadow { box-shadow: 0 12px 28px -6px rgba(51, 43, 35, 0.28), 0 3px 8px rgba(51, 43, 35, 0.14); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen paper-grain overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl flex-wrap">
+          <a href="../my-library/MyLibrary.html" class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight">ReadScape</a>
+          <nav aria-label="Primary" class="flex items-center gap-lg">
+            <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">My Library</a>
+            <a href="../friends/Friends.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">Friends</a>
+            <a href="ReadingRooms.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-xs">Reading Rooms</a>
+          </nav>
+        </div>
+
+        <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-lg lg:px-2xl py-xl pb-24 flex flex-col gap-xl">
+      <a href="ReadingRooms.html" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Reading Rooms</span>
+      </a>
+
+      <p id="room-error" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant"></p>
+
+      <div id="room-layout" class="grid grid-cols-1 md:grid-cols-12 gap-xl items-start">
+        <!-- LEFT: Book Cover & Time Frame -->
+        <div class="md:col-span-4 flex flex-col items-center md:items-start gap-md">
+          <div id="room-book-cover" class="w-48 sm:w-56 md:w-full max-w-[260px] aspect-[2/3] rounded-sm overflow-hidden book-cover-shadow bg-light-surface-container"></div>
+          <div class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-md flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Reading Window</span>
+            <span id="room-timeframe" class="font-mono text-mono-sm text-light-on-surface tabular-nums"></span>
+            <span id="room-creator" class="font-body text-body-sm text-light-outline"></span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Club Details, Members, Progress, Spoiler-Locked Reviews -->
+        <div class="md:col-span-8 flex flex-col gap-xl">
+          <div class="flex flex-col gap-xs">
+            <h1 id="room-name" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface"></h1>
+            <p id="room-book-meta" class="font-headline text-headline-sm text-light-on-surface-variant"></p>
+          </div>
+
+          <!-- Invite Accept Banner (if pending) -->
+          <div id="invite-banner" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-md flex flex-wrap items-center justify-between gap-md">
+            <span class="font-body text-body-md text-light-on-surface">You were invited to join this Reading Room.</span>
+            <div class="flex items-center gap-sm">
+              <button id="accept-invite-btn" type="button" class="min-h-[40px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-forest">Join Room</button>
+              <button id="decline-invite-btn" type="button" class="min-h-[40px] px-md py-xs rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">Decline</button>
+            </div>
+          </div>
+
+          <!-- My Reading Progress -->
+          <section id="my-progress-section" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg flex flex-wrap items-center justify-between gap-md">
+            <label class="flex flex-col gap-xs flex-1 min-w-[200px]">
+              <span class="font-label text-label-md text-light-on-surface-variant">Your club reading status</span>
+              <select id="room-status-select" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-md py-xs font-body text-body-md text-light-on-surface">
+                <option value="Want to Read">Want to Read</option>
+                <option value="Reading">Reading</option>
+                <option value="Finished">Finished</option>
+                <option value="Abandoned">Abandoned</option>
+              </select>
+            </label>
+            <button id="add-club-book-btn" type="button" class="min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">
+              + Add to My Library
+            </button>
+          </section>
+
+          <!-- Members & Creator Invite -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Readers in this Room</h2>
+            <div id="members-list" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+
+            <div id="creator-invite-box" class="hidden pt-sm border-t border-light-outline-variant/70 flex flex-wrap items-center gap-sm">
+              <select id="invite-more-select" class="min-h-[40px] flex-1 rounded border border-light-outline-variant bg-light-surface px-sm py-xs font-body text-body-sm text-light-on-surface"></select>
+              <button id="invite-more-btn" type="button" class="min-h-[40px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-forest">Invite Friend</button>
+            </div>
+          </section>
+
+          <!-- Reading Room Reviews (Locked until Finished or End Date) -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md flex-wrap">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Book Club Reviews</h2>
+              <span id="reviews-count-badge" class="font-body text-body-sm text-light-outline"></span>
+            </div>
+
+            <p id="reviews-lock-notice" class="p-md rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface-variant"></p>
+
+            <!-- Review Composer (visible only when unlocked) -->
+            <form id="room-review-form" class="hidden flex flex-col gap-md p-md rounded border border-light-outline-variant bg-light-surface-container-low" onsubmit="return false;">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs" role="radiogroup" aria-label="Club rating">
+                  <button type="button" data-club-star="1" class="club-star-btn w-8 h-8 text-[22px] text-light-tertiary">☆</button>
+                  <button type="button" data-club-star="2" class="club-star-btn w-8 h-8 text-[22px] text-light-tertiary">☆</button>
+                  <button type="button" data-club-star="3" class="club-star-btn w-8 h-8 text-[22px] text-light-tertiary">☆</button>
+                  <button type="button" data-club-star="4" class="club-star-btn w-8 h-8 text-[22px] text-light-tertiary">☆</button>
+                  <button type="button" data-club-star="5" class="club-star-btn w-8 h-8 text-[22px] text-light-tertiary">☆</button>
+                </div>
+                <button id="import-notes-btn" type="button" class="hidden font-label text-label-md text-light-primary hover:underline">
+                  Use my Book Detail notes
+                </button>
+              </div>
+              <textarea id="room-review-text" rows="4" required placeholder="Share your review with the Reading Room..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-md font-body text-body-md text-light-on-surface"></textarea>
+              <div class="flex items-center justify-between gap-sm">
+                <span id="review-save-status" class="font-body text-body-sm text-light-primary"></span>
+                <button type="submit" class="min-h-[44px] px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-forest">Share Review</button>
+              </div>
+            </form>
+
+            <div id="room-reviews-list" class="flex flex-col gap-md"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService } from '../js/dataService.js';
+    import { renderBookCoverHtml, escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const roomId = new URLSearchParams(window.location.search).get('room');
+    let clubRating = 0;
+
+    function updateClubStars(rating) {
+      document.querySelectorAll('.club-star-btn').forEach(btn => {
+        btn.textContent = Number(btn.dataset.clubStar) <= rating ? '★' : '☆';
+      });
+    }
+    document.querySelectorAll('.club-star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clubRating = Number(btn.dataset.clubStar);
+        updateClubStars(clubRating);
+      });
+    });
+
+    async function renderRoom() {
+      let detail = null;
+      try {
+        if (!roomId) throw new Error('Reading Room ID is missing.');
+        detail = await ds.getReadingRoomDetail(roomId);
+        if (!detail) throw new Error('Reading Room not found.');
+      } catch (err) {
+        document.getElementById('room-layout').classList.add('hidden');
+        const errEl = document.getElementById('room-error');
+        errEl.textContent = err.message || 'Unable to open this Reading Room.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const { room, book, members, myMember, reviewsUnlocked, unlockReason, totalReviewCount, reviews, myReview, myBookNotes, myBookRating } = detail;
+      document.title = `ReadScape — ${room.name}`;
+      document.getElementById('room-name').textContent = room.name;
+      document.getElementById('room-book-meta').textContent = book ? `${book.title} · ${book.author}` : '';
+      document.getElementById('room-book-cover').innerHTML = book ? renderBookCoverHtml(book, { loading: 'eager' }) : '';
+      document.getElementById('room-timeframe').textContent = `${room.start_date} → ${room.end_date}`;
+      document.getElementById('room-creator').textContent = `Hosted by ${room.creator_name}`;
+
+      const inviteBanner = document.getElementById('invite-banner');
+      const progressSection = document.getElementById('my-progress-section');
+      if (myMember?.invite_status === 'invited') {
+        inviteBanner.classList.remove('hidden');
+        progressSection.classList.add('hidden');
+      } else {
+        inviteBanner.classList.add('hidden');
+        progressSection.classList.remove('hidden');
+        document.getElementById('room-status-select').value = myMember?.reading_status || 'Want to Read';
+      }
+
+      document.getElementById('members-list').innerHTML = members.map(m => `
+        <div class="py-sm flex items-center justify-between gap-sm">
+          <span class="font-body text-body-md text-light-on-surface">${escapeHtml(m.display_name)}${m.is_creator ? ' <span class="text-light-outline text-body-sm">(Host)</span>' : ''}</span>
+          <span class="font-label text-label-md text-light-on-surface-variant">${m.invite_status === 'invited' ? 'Invited' : escapeHtml(m.reading_status)}</span>
+        </div>
+      `).join('');
+
+      if (room.is_creator) {
+        const friendState = await ds.listFriendships();
+        const memberIds = new Set(members.map(m => m.user_id));
+        const uninvited = friendState.friends.filter(f => !memberIds.has(f.friend.id));
+        const inviteBox = document.getElementById('creator-invite-box');
+        if (uninvited.length > 0) {
+          inviteBox.classList.remove('hidden');
+          document.getElementById('invite-more-select').innerHTML = uninvited.map(f =>
+            `<option value="${escapeHtml(f.friend.id)}">${escapeHtml(f.friend.display_name)}</option>`
+          ).join('');
+        } else {
+          inviteBox.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('reviews-count-badge').textContent = `${totalReviewCount} ${totalReviewCount === 1 ? 'review' : 'reviews'} posted`;
+      document.getElementById('reviews-lock-notice').textContent = unlockReason;
+
+      const reviewForm = document.getElementById('room-review-form');
+      const reviewsList = document.getElementById('room-reviews-list');
+      if (reviewsUnlocked) {
+        reviewForm.classList.remove('hidden');
+        clubRating = Number(myReview?.rating || myBookRating || 0);
+        updateClubStars(clubRating);
+        document.getElementById('room-review-text').value = myReview?.review_text || '';
+        const importBtn = document.getElementById('import-notes-btn');
+        if (myBookNotes) {
+          importBtn.classList.remove('hidden');
+          importBtn.onclick = () => {
+            document.getElementById('room-review-text').value = myBookNotes;
+          };
+        } else {
+          importBtn.classList.add('hidden');
+        }
+
+        if (reviews.length === 0) {
+          reviewsList.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">No reviews shared yet. Be the first to share yours above.</p>`;
+        } else {
+          reviewsList.innerHTML = reviews.map(r => {
+            const stars = r.rating ? `${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}` : '';
+            return `
+              <article class="p-md rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-title text-title-lg text-light-on-surface">${escapeHtml(r.author_name)}</span>
+                  ${stars ? `<span class="text-light-tertiary text-[16px]">${stars}</span>` : ''}
+                </div>
+                <p class="font-body text-body-md text-light-on-surface whitespace-pre-line">${escapeHtml(r.review_text)}</p>
+              </article>
+            `;
+          }).join('');
+        }
+      } else {
+        reviewForm.classList.add('hidden');
+        reviewsList.innerHTML = '';
+      }
+
+      document.getElementById('add-club-book-btn').onclick = async () => {
+        if (!book) return;
+        await ds.addBookToLibrary(book.id, document.getElementById('room-status-select').value || 'Want to Read');
+        document.getElementById('add-club-book-btn').textContent = '✓ In My Library';
+      };
+    }
+
+    document.getElementById('accept-invite-btn').addEventListener('click', async () => {
+      await ds.respondRoomInvite(roomId, 'accepted');
+      await renderRoom();
+    });
+    document.getElementById('decline-invite-btn').addEventListener('click', async () => {
+      await ds.respondRoomInvite(roomId, 'declined');
+      window.location.replace('ReadingRooms.html');
+    });
+    document.getElementById('room-status-select').addEventListener('change', async (e) => {
+      await ds.updateRoomReadingStatus(roomId, e.target.value);
+      await renderRoom();
+    });
+    document.getElementById('invite-more-btn').addEventListener('click', async () => {
+      const friendId = document.getElementById('invite-more-select').value;
+      if (!friendId) return;
+      await ds.inviteFriendToRoom(roomId, friendId);
+      await renderRoom();
+    });
+    document.getElementById('room-review-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await ds.saveRoomReview(roomId, {
+        rating: clubRating || null,
+        review_text: document.getElementById('room-review-text').value
+      });
+      document.getElementById('review-save-status').textContent = 'Review shared';
+      await renderRoom();
+    });
+
+    await renderRoom();
+    window.__readscapeReady = true;
+  </script>
+</body></html>

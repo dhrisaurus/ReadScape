@@ -170,8 +170,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm">
             <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
           </a>
-          <nav aria-label="Primary">
+          <nav aria-label="Primary" class="flex items-center gap-lg">
             <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+            <a href="../friends/Friends.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Reading Rooms</a>
           </nav>
         </div>
 
@@ -193,15 +195,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col gap-xs">
           <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Add Book</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant">Search by title, author, or ISBN. Cover art and publication details are retrieved automatically.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Search by title, author, ISBN, or sub-genre. Cover art and publication details are retrieved from the ReadScape catalogue.</p>
         </div>
 
-        <!-- Search Input -->
-        <label class="relative flex items-center" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search">
-          <span class="sr-only">Search by title, author, or ISBN</span>
-          <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[20px] text-light-outline pointer-events-none">search</span>
-          <input id="add-book-search" type="search" value="" placeholder="Search by title, author, or ISBN..." class="w-full min-h-[48px] pl-2xl pr-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-        </label>
+        <!-- Search Input + Sub-genre / Trope Dropdown -->
+        <div class="flex flex-col sm:flex-row gap-sm">
+          <label class="relative flex items-center flex-1" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search">
+            <span class="sr-only">Search by title, author, or ISBN</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[20px] text-light-outline pointer-events-none">search</span>
+            <input id="add-book-search" type="search" value="" placeholder="Search by title, author, ISBN, or trope..." class="w-full min-h-[48px] pl-2xl pr-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <select id="subgenre-filter" aria-label="Filter by sub-genre or trope" class="min-h-[48px] sm:w-56 rounded border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="">All sub-genres &amp; tropes</option>
+          </select>
+        </div>
 
         <!-- Search Results -->
         <div class="flex flex-col gap-md">
@@ -228,12 +235,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
 
     const searchInput = document.getElementById('add-book-search');
+    const subgenreSelect = document.getElementById('subgenre-filter');
     const resultsEl = document.getElementById('search-results');
     const headingEl = document.getElementById('results-heading');
 
-    async function renderResults(query) {
-      const books = await ds.searchCatalogue(query);
-      headingEl.textContent = query.trim()
+    const allTags = await ds.listAllTags();
+    allTags.forEach(tag => {
+      const opt = document.createElement('option');
+      opt.value = tag;
+      opt.textContent = tag;
+      subgenreSelect.appendChild(opt);
+    });
+
+    async function renderResults(query, subgenre) {
+      const books = await ds.searchCatalogue(query, { subgenre });
+      headingEl.textContent = (query.trim() || subgenre)
         ? `Results (${books.length})`
         : `ReadScape Catalogue (${books.length})`;
 
@@ -255,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-xs">
               <a href="${getBookDetailUrl(book.id)}" class="font-title text-title-lg text-light-on-surface hover:text-light-primary">${escapeHtml(book.title)}</a>
               <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(book.author)}${book.publication_year ? ` · <span class="font-mono text-mono-sm tabular-nums">${escapeHtml(book.publication_year)}</span>` : ''}</p>
-              <p class="font-body text-body-sm text-light-outline max-w-prose">${escapeHtml(book.genre_name)}${book.description ? ` · ${escapeHtml(book.description)}` : ''}</p>
+              <p class="font-body text-body-sm text-light-outline max-w-prose">${escapeHtml(book.genre_name)}${book.secondary_genre_name ? ` · ${escapeHtml(book.secondary_genre_name)}` : ''}${book.tags?.length ? ` · ${escapeHtml(book.tags.slice(0, 3).join(', '))}` : ''}${book.description ? ` — ${escapeHtml(book.description)}` : ''}</p>
             </div>
           </div>
           <div class="flex items-center gap-sm shrink-0">
@@ -300,11 +316,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     searchInput.addEventListener('input', () => {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
-        renderResults(searchInput.value);
+        renderResults(searchInput.value, subgenreSelect.value);
       }, 120);
     });
+    subgenreSelect.addEventListener('change', () => {
+      renderResults(searchInput.value, subgenreSelect.value);
+    });
 
-    await renderResults('');
+    await renderResults('', '');
   </script>
 
 

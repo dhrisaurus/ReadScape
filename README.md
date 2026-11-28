@@ -24,7 +24,9 @@ ReadScape includes a complete PostgreSQL schema, Row Level Security (RLS) polici
 1. Sign up or log in at [https://supabase.com](https://supabase.com) and create a new project.
 2. Open **SQL Editor** in your Supabase dashboard.
 3. Paste and run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) to create all tables, auth profile triggers, and RLS policies.
-4. Paste and run [`supabase/migrations/002_seed_catalogue.sql`](supabase/migrations/002_seed_catalogue.sql) to seed the 15 genres, canonical tags, and 35 published catalogue books.
+4. Paste and run [`supabase/migrations/002_seed_catalogue.sql`](supabase/migrations/002_seed_catalogue.sql) to seed the 15 genres and initial catalogue books.
+5. Paste and run [`supabase/migrations/003_social_and_subgenres.sql`](supabase/migrations/003_social_and_subgenres.sql) to enable read-only catalogue tags, mutual Friendships, and Reading Rooms (book clubs) with RLS.
+6. Paste and run [`supabase/migrations/004_seed_expanded_catalogue.sql`](supabase/migrations/004_seed_expanded_catalogue.sql) to seed the expanded 77-book catalogue with sub-genres, tropes, and secondary genres (e.g. Romantasy).
 
 ### 2. Configure Public Client Credentials
 1. In your Supabase dashboard, go to **Project Settings → API**.
@@ -51,9 +53,11 @@ window.READSCAPE_CONFIG = {
 - `login/Login.html` — Sign up, log in, Google OAuth, and password reset
 - `genre-onboarding/GenreOnboarding.html` — First-time genre selection (minimum 3 genres, no skip)
 - `recommendations/RecommendedForYou.html` — Deterministic genre-based initial recommendations
-- `my-library/MyLibrary.html` — Personal bookshelf with search, status/favourites filters, and tag filtering
-- `book-detail/BookDetail.html` — Status, rating, favourite, dates, tags, notes, quotes, and on-demand similar-book recommendations
-- `add-book/AddBook.html` — Master catalogue search and add-to-library
+- `my-library/MyLibrary.html` — Personal bookshelf with search, status/favourites filters, and read-only catalogue tag filtering
+- `book-detail/BookDetail.html` — Status, rating, favourite, dates, read-only tags, notes, quotes, Wordle-style Copy Review, and on-demand similar-book recommendations (plus read-only friend view)
+- `add-book/AddBook.html` — Master catalogue search with sub-genre/trope filter and add-to-library
+- `friends/Friends.html` & `friends/FriendLibrary.html` — Mutual friend requests and read-only friend library browsing
+- `reading-rooms/ReadingRooms.html` & `reading-rooms/ReadingRoomDetail.html` — Shared book clubs with time frames and spoiler-locked reviews until Finished or end date
 - `js/dataService.js`, `js/adapters/supabaseAdapter.js`, `js/adapters/localAdapter.js` — Unified backend/storage adapter layer
 - `supabase/migrations/` — PostgreSQL schema, RLS policies, and seed data
 - `docs/readscape_design_system.md` — Approved ReadScape design system specification

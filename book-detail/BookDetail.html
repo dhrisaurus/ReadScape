@@ -173,8 +173,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
             <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
           </a>
-          <nav aria-label="Primary">
+          <nav aria-label="Primary" class="flex items-center gap-lg">
             <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+            <a href="../friends/Friends.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Reading Rooms</a>
           </nav>
         </div>
 
@@ -198,11 +200,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Main Book Detail Content -->
     <main class="relative z-10 max-w-6xl mx-auto px-lg lg:px-2xl py-xl pb-24">
-      <div class="mb-lg">
-        <a href="../my-library/MyLibrary.html" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary min-h-[44px]">
+      <div class="mb-lg flex flex-wrap items-center justify-between gap-md">
+        <a id="back-link" href="../my-library/MyLibrary.html" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary min-h-[44px]">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-          <span>Back to My Library</span>
+          <span id="back-link-text">Back to My Library</span>
         </a>
+        <div id="friend-banner" class="hidden items-center gap-sm">
+          <span id="friend-readonly-label" class="font-label text-label-md text-light-on-surface-variant px-sm py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest"></span>
+          <button id="add-to-my-library-btn" type="button" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-forest">+ Add to My Library</button>
+        </div>
       </div>
 
       <p id="book-not-found" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant">
@@ -241,10 +247,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </select>
             </label>
 
-            <!-- Interactive Rating & Favourite -->
+            <!-- Interactive Rating, Favourite & Copy Review -->
             <div class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Your rating &amp; favourite</span>
-              <div class="flex flex-wrap items-center gap-md min-h-[44px]">
+              <div class="flex flex-wrap items-center gap-sm min-h-[44px]">
                 <div id="star-rating" class="flex items-center gap-xs" role="radiogroup" aria-label="Book rating">
                   <button type="button" data-star="1" aria-label="Rate 1 star" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
                   <button type="button" data-star="2" aria-label="Rate 2 stars" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
@@ -256,6 +262,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button id="favourite-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
                   <span id="favourite-heart" class="text-light-tertiary text-[18px]" aria-hidden="true">♡</span>
                   <span data-design-text-token="label-lg">Favourite</span>
+                </button>
+
+                <button id="copy-review-btn" type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-review-label">Copy Review</span>
                 </button>
               </div>
             </div>
@@ -273,26 +284,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
           </div>
 
-          <!-- Tags Multi-select Dropdown + Selected Tags -->
-          <div class="flex flex-col gap-sm">
-            <div class="flex flex-wrap items-center gap-sm">
-              <div class="relative" id="detail-tag-wrapper">
-                <button id="detail-tag-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
-                  <span>Tags</span>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
-                </button>
-                <div id="detail-tag-menu" class="hidden absolute left-0 mt-xs w-64 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-sm shadow-lg z-30">
-                  <div id="detail-tag-options" class="max-h-56 overflow-y-auto flex flex-col gap-xs"></div>
-                  <div class="mt-sm pt-sm border-t border-light-outline-variant/70 flex items-center gap-xs">
-                    <input id="detail-new-tag" type="text" placeholder="New tag..." class="w-full min-h-[36px] px-sm py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface">
-                    <button id="detail-create-tag" type="button" class="shrink-0 min-h-[36px] px-sm py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">+ Create</button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="active-tags-list" class="flex flex-wrap items-center gap-xs">
-                <!-- Active tag chips rendered by JS -->
-              </div>
+          <!-- Read-only Catalogue Genre & Sub-genre Tags -->
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Genres &amp; Tags</span>
+            <div id="active-tags-list" class="flex flex-wrap items-center gap-xs">
+              <!-- Catalogue tags rendered read-only by JS -->
             </div>
           </div>
 
@@ -372,11 +368,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const params = new URLSearchParams(window.location.search);
     const bookId = params.get('book');
+    const friendId = params.get('friend');
+    const isFriendView = Boolean(friendId);
 
     const notFoundEl = document.getElementById('book-not-found');
     const layoutEl = document.getElementById('book-detail-layout');
 
-    const detail = bookId ? await ds.getBookDetail(bookId) : null;
+    let detail = null;
+    try {
+      detail = bookId
+        ? (isFriendView ? await ds.getFriendBookDetail(friendId, bookId) : await ds.getBookDetail(bookId))
+        : null;
+    } catch {
+      detail = null;
+    }
+
     if (!detail) {
       layoutEl.classList.add('hidden');
       notFoundEl.classList.remove('hidden');
@@ -393,6 +399,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('book-title').textContent = book.title;
     document.getElementById('book-author').textContent = book.author;
 
+    if (isFriendView && detail.friend) {
+      const backLink = document.getElementById('back-link');
+      backLink.href = `../friends/FriendLibrary.html?friend=${encodeURIComponent(detail.friend.id)}`;
+      document.getElementById('back-link-text').textContent = `Back to ${detail.friend.display_name}'s Library`;
+
+      const banner = document.getElementById('friend-banner');
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      document.getElementById('friend-readonly-label').textContent = `${detail.friend.display_name}'s Library (Read-only)`;
+
+      const addOwnBtn = document.getElementById('add-to-my-library-btn');
+      if (detail.inMyLibrary) {
+        addOwnBtn.textContent = '✓ In My Library';
+        addOwnBtn.disabled = true;
+        addOwnBtn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
+        addOwnBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+      } else {
+        addOwnBtn.addEventListener('click', async () => {
+          await ds.addBookToLibrary(book.id, 'Want to Read');
+          addOwnBtn.textContent = '✓ Added to My Library';
+          addOwnBtn.disabled = true;
+          addOwnBtn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
+          addOwnBtn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+        });
+      }
+    }
+
     // Status & Dates
     const statusEl = document.getElementById('reading-status');
     const startedEl = document.getElementById('started-date');
@@ -402,15 +435,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     startedEl.value = libraryEntry?.started_at || '';
     finishedEl.value = libraryEntry?.finished_at || '';
 
-    statusEl.addEventListener('change', async () => {
-      await ds.updateLibraryBook(book.id, { status: statusEl.value });
-    });
-    startedEl.addEventListener('change', async () => {
-      await ds.updateLibraryBook(book.id, { started_at: startedEl.value || null });
-    });
-    finishedEl.addEventListener('change', async () => {
-      await ds.updateLibraryBook(book.id, { finished_at: finishedEl.value || null });
-    });
+    if (isFriendView) {
+      statusEl.disabled = true;
+      startedEl.disabled = true;
+      finishedEl.disabled = true;
+    } else {
+      statusEl.addEventListener('change', async () => {
+        await ds.updateLibraryBook(book.id, { status: statusEl.value });
+      });
+      startedEl.addEventListener('change', async () => {
+        await ds.updateLibraryBook(book.id, { started_at: startedEl.value || null });
+      });
+      finishedEl.addEventListener('change', async () => {
+        await ds.updateLibraryBook(book.id, { finished_at: finishedEl.value || null });
+      });
+    }
 
     // Interactive Rating (0/null renders 5 empty stars ☆ ☆ ☆ ☆ ☆)
     let currentRating = Number(libraryEntry?.rating || 0);
@@ -423,13 +462,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     updateStars(currentRating);
 
-    starBtns.forEach(btn => {
-      btn.addEventListener('click', async () => {
-        currentRating = Number(btn.dataset.star);
-        updateStars(currentRating);
-        await ds.updateLibraryBook(book.id, { rating: currentRating });
+    if (isFriendView) {
+      starBtns.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('cursor-default');
       });
-    });
+    } else {
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          currentRating = Number(btn.dataset.star);
+          updateStars(currentRating);
+          await ds.updateLibraryBook(book.id, { rating: currentRating });
+        });
+      });
+    }
 
     // Interactive Favourite
     let isFavourite = Boolean(libraryEntry?.is_favourite);
@@ -441,84 +487,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     updateFavUI();
 
-    favBtn.addEventListener('click', async () => {
-      isFavourite = !isFavourite;
-      updateFavUI();
-      await ds.updateLibraryBook(book.id, { is_favourite: isFavourite });
-    });
-
-    // Interactive Tags
-    let availableTags = await ds.listAllTags();
-    let bookTags = new Set(detail.tags || []);
-
-    async function persistTags() {
-      await ds.setUserBookTags(book.id, Array.from(bookTags));
-    }
-
-    function renderActiveTagChips() {
-      const container = document.getElementById('active-tags-list');
-      container.innerHTML = Array.from(bookTags).map(tag => `
-        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
-          <span>${escapeHtml(tag)}</span>
-          <button type="button" data-remove-tag="${escapeHtml(tag)}" aria-label="Remove ${escapeHtml(tag)}" class="text-light-outline hover:text-light-on-surface">×</button>
-        </span>
-      `).join('');
-      container.querySelectorAll('[data-remove-tag]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          bookTags.delete(btn.dataset.removeTag);
-          renderDetailTags();
-          await persistTags();
-        });
+    if (isFriendView) {
+      favBtn.disabled = true;
+      favBtn.classList.add('opacity-80', 'cursor-default');
+    } else {
+      favBtn.addEventListener('click', async () => {
+        isFavourite = !isFavourite;
+        updateFavUI();
+        await ds.updateLibraryBook(book.id, { is_favourite: isFavourite });
       });
     }
 
-    function renderDetailTags() {
-      const optionsEl = document.getElementById('detail-tag-options');
-      optionsEl.innerHTML = availableTags.map(tag => `
-        <label class="flex items-center gap-sm px-sm py-xs rounded hover:bg-light-surface-container-low cursor-pointer">
-          <input type="checkbox" value="${escapeHtml(tag)}" ${bookTags.has(tag) ? 'checked' : ''} class="detail-tag-cb rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
-          <span class="font-body text-body-md text-light-on-surface">${escapeHtml(tag)}</span>
-        </label>
-      `).join('');
-
-      document.querySelectorAll('.detail-tag-cb').forEach(cb => {
-        cb.addEventListener('change', async (e) => {
-          if (e.target.checked) bookTags.add(e.target.value);
-          else bookTags.delete(e.target.value);
-          renderActiveTagChips();
-          await persistTags();
-        });
-      });
-
-      renderActiveTagChips();
-    }
-
-    const detailTagBtn = document.getElementById('detail-tag-btn');
-    const detailTagMenu = document.getElementById('detail-tag-menu');
-    detailTagBtn.addEventListener('click', () => {
-      const hidden = detailTagMenu.classList.toggle('hidden');
-      detailTagBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
-    });
-    document.addEventListener('click', (e) => {
-      if (!document.getElementById('detail-tag-wrapper').contains(e.target)) {
-        detailTagMenu.classList.add('hidden');
-        detailTagBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.getElementById('detail-create-tag').addEventListener('click', async () => {
-      const input = document.getElementById('detail-new-tag');
-      const val = input.value.trim();
-      if (!val) return;
-      const created = await ds.createUserTag(val);
-      if (created) {
-        availableTags = await ds.listAllTags();
-        bookTags.add(created);
-        input.value = '';
-        renderDetailTags();
-        await persistTags();
-      }
-    });
-    renderDetailTags();
+    // Read-only Master Catalogue Genres & Tags (users cannot edit or create tags)
+    const catalogueGenres = [book.genre_name, book.secondary_genre_name].filter(Boolean);
+    const chipItems = Array.from(new Set([...catalogueGenres, ...(detail.tags || [])]));
+    document.getElementById('active-tags-list').innerHTML = chipItems.map(tag => `
+      <span class="inline-flex items-center px-sm py-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+        ${escapeHtml(tag)}
+      </span>
+    `).join('');
 
     // Notes | Quotes tabs
     const tabNotes = document.getElementById('tab-notes');
@@ -562,60 +549,121 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-light-on-surface italic">“${escapeHtml(q.quote_text)}”</p>
             ${q.page_number ? `<footer class="mt-xs font-mono text-mono-sm text-light-outline tabular-nums">p. ${escapeHtml(q.page_number)}</footer>` : ''}
           </div>
-          <button type="button" data-delete-quote="${escapeHtml(q.id)}" aria-label="Remove quote" class="font-label text-label-sm text-light-outline hover:text-light-error shrink-0">Remove</button>
+          ${isFriendView ? '' : `<button type="button" data-delete-quote="${escapeHtml(q.id)}" aria-label="Remove quote" class="font-label text-label-sm text-light-outline hover:text-light-error shrink-0">Remove</button>`}
         </blockquote>
       `).join('');
 
-      list.querySelectorAll('[data-delete-quote]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const quoteId = btn.dataset.deleteQuote;
-          await ds.deleteBookQuote(book.id, quoteId);
-          quotes = quotes.filter(q => q.id !== quoteId);
-          renderQuotes();
+      if (!isFriendView) {
+        list.querySelectorAll('[data-delete-quote]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const quoteId = btn.dataset.deleteQuote;
+            await ds.deleteBookQuote(book.id, quoteId);
+            quotes = quotes.filter(q => q.id !== quoteId);
+            renderQuotes();
+          });
         });
-      });
+      }
     }
 
-    document.getElementById('add-quote-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const textEl = document.getElementById('quote-text-input');
-      const pageEl = document.getElementById('quote-page-input');
-      const txt = textEl.value.trim();
-      if (!txt) return;
-      const savedQuote = await ds.addBookQuote(book.id, {
-        quote_text: txt,
-        page_number: pageEl.value.trim()
+    const addQuoteForm = document.getElementById('add-quote-form');
+    if (isFriendView) {
+      addQuoteForm.classList.add('hidden');
+    } else {
+      addQuoteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const textEl = document.getElementById('quote-text-input');
+        const pageEl = document.getElementById('quote-page-input');
+        const txt = textEl.value.trim();
+        if (!txt) return;
+        const savedQuote = await ds.addBookQuote(book.id, {
+          quote_text: txt,
+          page_number: pageEl.value.trim()
+        });
+        quotes.push(savedQuote);
+        textEl.value = '';
+        pageEl.value = '';
+        renderQuotes();
       });
-      quotes.push(savedQuote);
-      textEl.value = '';
-      pageEl.value = '';
-      renderQuotes();
-    });
+    }
     renderQuotes();
 
-    // Notes autosave
+    // Notes autosave (or read-only for friend)
     const notesEl = document.getElementById('book-notes');
     const savedIndicator = document.getElementById('notes-saved-indicator');
     notesEl.value = detail.notes || '';
-    let notesSaveTimer = null;
+    if (isFriendView) {
+      notesEl.readOnly = true;
+      notesEl.placeholder = 'No notes written yet.';
+      savedIndicator.textContent = `${detail.friend?.display_name || 'Friend'}'s journal (read-only)`;
+    } else {
+      let notesSaveTimer = null;
 
-    async function flushNotesSave() {
-      savedIndicator.textContent = 'Saving…';
-      await ds.saveBookNotes(book.id, notesEl.value);
-      savedIndicator.textContent = 'Saved in journal';
+      async function flushNotesSave() {
+        savedIndicator.textContent = 'Saving…';
+        await ds.saveBookNotes(book.id, notesEl.value);
+        savedIndicator.textContent = 'Saved in journal';
+      }
+
+      notesEl.addEventListener('input', () => {
+        savedIndicator.textContent = 'Saving…';
+        clearTimeout(notesSaveTimer);
+        notesSaveTimer = setTimeout(flushNotesSave, 250);
+      });
+      notesEl.addEventListener('blur', () => {
+        if (notesSaveTimer) {
+          clearTimeout(notesSaveTimer);
+          notesSaveTimer = null;
+          flushNotesSave();
+        }
+      });
     }
 
-    notesEl.addEventListener('input', () => {
-      savedIndicator.textContent = 'Saving…';
-      clearTimeout(notesSaveTimer);
-      notesSaveTimer = setTimeout(flushNotesSave, 250);
-    });
-    notesEl.addEventListener('blur', () => {
-      if (notesSaveTimer) {
-        clearTimeout(notesSaveTimer);
-        notesSaveTimer = null;
-        flushNotesSave();
+    // Wordle-style Copy Review share
+    function buildShareableReviewText() {
+      const lines = [`ReadScape · ${book.title}`, `by ${book.author}`];
+      const stars = currentRating > 0
+        ? `${'★'.repeat(currentRating)}${'☆'.repeat(5 - currentRating)} (${currentRating}/5)`
+        : 'Unrated';
+      lines.push(`Status: ${statusEl.value} | ${stars}${isFavourite ? ' ♥' : ''}`);
+      if (chipItems.length) {
+        lines.push(`Genres: ${chipItems.join(' · ')}`);
       }
+      if (quotes.length > 0) {
+        const q = quotes[0];
+        lines.push(`“${q.quote_text}”${q.page_number ? ` (p. ${q.page_number})` : ''}`);
+      }
+      const noteText = notesEl.value.trim();
+      if (noteText) {
+        lines.push(`Notes: ${noteText}`);
+      }
+      return lines.join('\n');
+    }
+
+    const copyBtn = document.getElementById('copy-review-btn');
+    const copyLabel = document.getElementById('copy-review-label');
+    copyBtn.addEventListener('click', async () => {
+      const shareText = buildShareableReviewText();
+      window.__lastCopiedReview = shareText;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareText);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+      } catch {
+        // Clipboard permission may be restricted on headless/non-HTTPS; fallback text still available
+      }
+      copyLabel.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyLabel.textContent = 'Copy Review';
+      }, 2000);
     });
 
     // Recommendations revealed ONLY on click

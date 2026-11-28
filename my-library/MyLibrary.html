@@ -193,8 +193,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="MyLibrary.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
             <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
           </a>
-          <nav aria-label="Primary">
+          <nav aria-label="Primary" class="flex items-center gap-lg">
             <a href="MyLibrary.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+            <a href="../friends/Friends.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">Reading Rooms</a>
           </nav>
         </div>
 
@@ -252,10 +254,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div id="tag-dropdown-menu" class="hidden absolute right-0 mt-xs w-64 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-sm shadow-lg z-30" role="menu">
               <div id="tag-options-list" class="max-h-60 overflow-y-auto flex flex-col gap-xs">
                 <!-- Populated by JS -->
-              </div>
-              <div class="mt-sm pt-sm border-t border-light-outline-variant/70 flex items-center gap-xs">
-                <input id="new-tag-input" type="text" placeholder="New tag..." class="w-full min-h-[36px] px-sm py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-outline">
-                <button id="create-tag-btn" type="button" class="shrink-0 min-h-[36px] px-sm py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">+ Create</button>
               </div>
             </div>
           </div>
@@ -412,23 +410,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!document.getElementById('tag-filter-wrapper').contains(e.target)) {
         tagMenu.classList.add('hidden');
         tagBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    document.getElementById('create-tag-btn').addEventListener('click', async () => {
-      const input = document.getElementById('new-tag-input');
-      const val = input.value.trim();
-      if (!val) return;
-      const created = await ds.createUserTag(val);
-      if (created) {
-        allTags = await ds.listAllTags();
-        selectedTags.add(created);
-        const badge = document.getElementById('selected-tags-badge');
-        badge.textContent = `(${selectedTags.size})`;
-        badge.classList.remove('hidden');
-        input.value = '';
-        renderTagOptions();
-        renderBooks();
       }
     });
 

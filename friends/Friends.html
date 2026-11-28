@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Friends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-surface': '#F6ECD4',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+      },
+      borderRadius: { 'none': '0px', 'xs': '2px', 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'full': '9999px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px', '2xl': '48px', '3xl': '64px' },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    .paper-grain { background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0); background-size: 24px 24px; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="relative min-h-screen paper-grain overflow-x-hidden">
+
+    <!-- Golden-hour forest backdrop -->
+    <div class="pointer-events-none absolute inset-0 z-0 hidden sm:block overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-center mix-blend-multiply opacity-35">
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 68% 60% at 52% 48%, rgba(246, 236, 212, 0.82) 0%, rgba(246, 236, 212, 0.56) 65%, rgba(246, 236, 212, 0.42) 100%);"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl flex-wrap">
+          <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm rounded-sm">
+            <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight">ReadScape</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-lg">
+            <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">My Library</a>
+            <a href="Friends.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-xs">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">Reading Rooms</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm sm:gap-md">
+          <a href="../add-book/AddBook.html" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Add Book</span>
+          </a>
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-4xl mx-auto px-lg lg:px-2xl py-xl pb-24 flex flex-col gap-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md pb-md border-b border-light-outline-variant/60">
+        <div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Friends</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Add friends to browse each other's shelves in read-only mode.</p>
+        </div>
+        <div class="flex items-center gap-sm rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Your Reader Code:</span>
+          <span id="my-reader-code" class="font-mono text-mono-sm text-deep-forest tabular-nums"></span>
+          <button id="copy-code-btn" type="button" class="font-label text-label-md text-light-primary hover:underline ml-xs">Copy</button>
+        </div>
+      </div>
+
+      <!-- Send Friend Request -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Add a friend</h2>
+        <form id="friend-request-form" class="flex flex-col sm:flex-row gap-sm" onsubmit="return false;">
+          <input id="friend-identifier" type="text" required placeholder="Enter friend's email or Reader Code (e.g. RS-A1B2C3)..." class="flex-1 min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <button type="submit" class="min-h-[44px] px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-forest shrink-0">
+            Send Request
+          </button>
+        </form>
+        <p id="friend-request-status" class="hidden font-body text-body-sm"></p>
+      </section>
+
+      <!-- Incoming Requests -->
+      <section id="incoming-section" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Friend Requests</h2>
+        <div id="incoming-list" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+      </section>
+
+      <!-- Accepted Friends -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Your Friends</h2>
+        <div id="friends-list" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+        <p id="friends-empty" class="hidden font-body text-body-md text-light-on-surface-variant">
+          No friends added yet. Share your Reader Code or send a request above.
+        </p>
+      </section>
+
+      <!-- Outgoing Requests -->
+      <section id="outgoing-section" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-lg flex flex-col gap-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Sent Requests</h2>
+        <div id="outgoing-list" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService } from '../js/dataService.js';
+    import { escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const readerCode = session.profile.reader_code || session.user.reader_code || '';
+    document.getElementById('my-reader-code').textContent = readerCode;
+    document.getElementById('copy-code-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-code-btn');
+      try {
+        await navigator.clipboard?.writeText(readerCode);
+      } catch {}
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    });
+
+    async function loadAndRender() {
+      const { friends, incoming, outgoing } = await ds.listFriendships();
+
+      const incomingSec = document.getElementById('incoming-section');
+      const incomingList = document.getElementById('incoming-list');
+      if (incoming.length === 0) {
+        incomingSec.classList.add('hidden');
+      } else {
+        incomingSec.classList.remove('hidden');
+        incomingList.innerHTML = incoming.map(req => `
+          <div class="py-sm flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <p class="font-title text-title-lg text-light-on-surface">${escapeHtml(req.friend.display_name)}</p>
+              <p class="font-mono text-mono-sm text-light-outline">${escapeHtml(req.friend.reader_code)}</p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button type="button" data-respond-id="${escapeHtml(req.id)}" data-action="accepted" class="min-h-[40px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-forest">Accept</button>
+              <button type="button" data-respond-id="${escapeHtml(req.id)}" data-action="declined" class="min-h-[40px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Decline</button>
+            </div>
+          </div>
+        `).join('');
+
+        incomingList.querySelectorAll('[data-respond-id]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await ds.respondFriendRequest(btn.dataset.respondId, btn.dataset.action);
+            await loadAndRender();
+          });
+        });
+      }
+
+      const friendsList = document.getElementById('friends-list');
+      const friendsEmpty = document.getElementById('friends-empty');
+      if (friends.length === 0) {
+        friendsList.innerHTML = '';
+        friendsEmpty.classList.remove('hidden');
+      } else {
+        friendsEmpty.classList.add('hidden');
+        friendsList.innerHTML = friends.map(item => `
+          <div class="py-md flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <p class="font-title text-title-lg text-light-on-surface">${escapeHtml(item.friend.display_name)}</p>
+              <p class="font-mono text-mono-sm text-light-outline">${escapeHtml(item.friend.reader_code)}</p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <a href="FriendLibrary.html?friend=${encodeURIComponent(item.friend.id)}" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-deep-forest">
+                View Library →
+              </a>
+              <button type="button" data-remove-friend="${escapeHtml(item.id)}" class="min-h-[40px] px-sm py-xs rounded border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:text-light-error">
+                Remove
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        friendsList.querySelectorAll('[data-remove-friend]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await ds.removeFriendship(btn.dataset.removeFriend);
+            await loadAndRender();
+          });
+        });
+      }
+
+      const outSec = document.getElementById('outgoing-section');
+      const outList = document.getElementById('outgoing-list');
+      if (outgoing.length === 0) {
+        outSec.classList.add('hidden');
+      } else {
+        outSec.classList.remove('hidden');
+        outList.innerHTML = outgoing.map(req => `
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-light-on-surface">${escapeHtml(req.friend.display_name)} <span class="font-mono text-mono-sm text-light-outline">(${escapeHtml(req.friend.reader_code)})</span></span>
+            <button type="button" data-cancel-req="${escapeHtml(req.id)}" class="font-label text-label-md text-light-outline hover:text-light-error">Cancel</button>
+          </div>
+        `).join('');
+
+        outList.querySelectorAll('[data-cancel-req]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await ds.removeFriendship(btn.dataset.cancelReq);
+            await loadAndRender();
+          });
+        });
+      }
+    }
+
+    const reqForm = document.getElementById('friend-request-form');
+    const reqInput = document.getElementById('friend-identifier');
+    const reqStatus = document.getElementById('friend-request-status');
+    reqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      reqStatus.classList.add('hidden');
+      try {
+        await ds.sendFriendRequest(reqInput.value);
+        reqInput.value = '';
+        reqStatus.textContent = 'Friend request sent.';
+        reqStatus.className = 'font-body text-body-sm text-light-primary';
+        await loadAndRender();
+      } catch (err) {
+        reqStatus.textContent = err.message || 'Unable to send friend request.';
+        reqStatus.className = 'font-body text-body-sm text-light-error';
+      }
+    });
+
+    await loadAndRender();
+    window.__readscapeReady = true;
+  </script>
+</body></html>

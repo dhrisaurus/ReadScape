@@ -1,5 +1,5 @@
-// Canonical ReadScape Genres, Tags, and Published Master Catalogue Seed
-// Used directly by the localStorage prototype adapter and mirrored in supabase/migrations/002_seed_catalogue.sql.
+// Canonical ReadScape Genres, Cross-Genre Combos, Sub-genre/Trope Tags, and Master Catalogue Seed
+// Mirrored in supabase/migrations/002_seed_catalogue.sql and 004_seed_expanded_catalogue.sql.
 
 export const CANONICAL_GENRES = [
   { id: 'fantasy', name: 'Fantasy', sort_order: 1 },
@@ -19,13 +19,55 @@ export const CANONICAL_GENRES = [
   { id: 'self-development', name: 'Self Development', sort_order: 15 }
 ];
 
+// Deterministic cross-genre combinations (e.g. Fantasy + Romance -> Romantasy)
+export const GENRE_COMBOS = [
+  { genres: ['fantasy', 'romance'], tag: 'Romantasy', label: 'Fantasy + Romance · Romantasy' },
+  { genres: ['romance', 'historical-fiction'], tag: 'Historical Romance', label: 'Romance + Historical Fiction · Historical Romance' },
+  { genres: ['mystery-thriller', 'literary-fiction'], tag: 'Dark Academia', label: 'Mystery + Literary · Dark Academia' },
+  { genres: ['science-fiction', 'fantasy'], tag: 'Dystopian', label: 'Sci-Fi + Fantasy' },
+  { genres: ['psychology', 'business'], tag: 'Behavioral Economics', label: 'Psychology + Business · Behavioral Economics' },
+  { genres: ['psychology', 'self-development'], tag: 'Habit & Mindset', label: 'Psychology + Self Development' },
+  { genres: ['history', 'philosophy'], tag: 'Philosophy', label: 'History + Philosophy' }
+];
+
 export const CANONICAL_TAGS = [
-  'Fantasy',
-  'Fiction',
-  'Classic',
+  'Romantasy',
+  'Enemies to Lovers',
+  'Arranged Marriage',
+  'Slow Burn',
+  'Second Chance',
+  'Contemporary Romance',
+  'Historical Romance',
   'High Fantasy',
+  'Cozy Fantasy',
+  'Dark Fantasy',
+  'Dark Academia',
+  'Mythology',
   'Quest',
   'Adventure',
+  'Whodunit',
+  'Psychological Thriller',
+  'Cozy Mystery',
+  'Space Opera',
+  'Cyberpunk',
+  'Dystopian',
+  'World War II',
+  'Magical Realism',
+  'Gothic',
+  'Classic',
+  'Ancient History',
+  'Memoir',
+  'Behavioral Economics',
+  'Startup Strategy',
+  'Neuroscience',
+  'AI & Computing',
+  'Astrophysics',
+  'Stoicism',
+  'Habit & Mindset',
+  'Productivity',
+  'Nature',
+  'Fantasy',
+  'Fiction',
   'History',
   'Biography',
   'Business',
@@ -33,34 +75,87 @@ export const CANONICAL_TAGS = [
   'Psychology',
   'Technology',
   'Science',
-  'Philosophy',
-  'Nature',
-  'Mythology'
+  'Philosophy'
 ];
 
 export const CATALOGUE_BOOKS = [
+  // === Fantasy & Romantasy ===
   {
-    id: 'sapiens',
-    title: 'Sapiens: A Brief History of Humankind',
-    author: 'Yuval Noah Harari',
-    isbn: '978-0-06-231609-7',
-    publication_year: 2014,
-    genre_id: 'history',
-    tags: ['History', 'Science', 'Philosophy'],
-    description: 'An exploration of how Homo sapiens came to dominate the Earth through shared myths, agriculture, and science.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDpjyNOaT-Z3lSd9ma37lbXvh55H384zEP-L0paafxeOtzIwYU4vbsto1nGDmavP9e9GOtdWVWsZ9Vqey5C_WkkXl1uqXL_tUZbS_q0Lo5j6_Unh4wS2LGbhZ-OJfpwyehtG-gUhPmEyiZ481Q4yuCJufV-rCUW0_V8kJNwzZDidJgvPoQF7t1QjTuoOe2WP7EMjWN9EfNEDwqUrMcNFeCgDhHQEH_5NOIZuOjHmTcp2MyToi_GH_UJ',
+    id: 'fourth-wing',
+    title: 'Fourth Wing',
+    author: 'Rebecca Yarros',
+    isbn: '978-1-64-937404-2',
+    publication_year: 2023,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Enemies to Lovers', 'High Fantasy', 'Fantasy'],
+    description: 'At Basgiath War College, dragon rider cadets forge deadly bonds while sparks fly between sworn rivals.',
+    cover_url: 'https://covers.openlibrary.org/b/id/14407898-L.jpg',
     published: true
   },
   {
-    id: 'silk-roads',
-    title: 'The Silk Roads: A New History of the World',
-    author: 'Peter Frankopan',
-    isbn: '978-1-10-191237-9',
+    id: 'acotar',
+    title: 'A Court of Thorns and Roses',
+    author: 'Sarah J. Maas',
+    isbn: '978-1-61-963444-2',
     publication_year: 2015,
-    genre_id: 'history',
-    tags: ['History', 'Philosophy'],
-    description: 'A sweeping reassessment of world history centered on the trade routes linking East and West.',
-    cover_url: 'https://covers.openlibrary.org/b/id/8963642-L.jpg',
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Enemies to Lovers', 'High Fantasy', 'Fantasy'],
+    description: 'A huntress is dragged into a treacherous magical realm where an ancient curse binds fae courts.',
+    cover_url: 'https://covers.openlibrary.org/b/id/15254465-L.jpg',
+    published: true
+  },
+  {
+    id: 'radiance',
+    title: 'Radiance',
+    author: 'Grace Draven',
+    isbn: '978-1-94-136707-0',
+    publication_year: 2015,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Arranged Marriage', 'Slow Burn', 'Fantasy'],
+    description: 'Two strangers from rival kingdoms enter a political marriage and build an unexpected, tender alliance.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8466651-L.jpg',
+    published: true
+  },
+  {
+    id: 'cruel-prince',
+    title: 'The Cruel Prince',
+    author: 'Holly Black',
+    isbn: '978-0-31-631027-7',
+    publication_year: 2018,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Enemies to Lovers', 'Dark Fantasy', 'Fantasy'],
+    description: 'Mortal Jude fights for power in the High Court of Faerie while locking wits with wicked Prince Cardan.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8361789-L.jpg',
+    published: true
+  },
+  {
+    id: 'divine-rivals',
+    title: 'Divine Rivals',
+    author: 'Rebecca Ross',
+    isbn: '978-1-25-085743-9',
+    publication_year: 2023,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Enemies to Lovers', 'Slow Burn', 'Fantasy'],
+    description: 'Two rival journalists correspond unknowingly through enchanted typewriters amidst a war of gods.',
+    cover_url: 'https://covers.openlibrary.org/b/id/13268161-L.jpg',
+    published: true
+  },
+  {
+    id: 'fate-inked-in-blood',
+    title: 'A Fate Inked in Blood',
+    author: 'Danielle L. Jensen',
+    isbn: '978-0-59-359985-3',
+    publication_year: 2024,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Romantasy', 'Mythology', 'Arranged Marriage', 'Fantasy'],
+    description: 'A Norse shield-maiden bound by an unwanted marriage discovers divine magic and forbidden attraction.',
+    cover_url: 'https://covers.openlibrary.org/b/id/14599789-L.jpg',
     published: true
   },
   {
@@ -70,7 +165,8 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-63-557563-7',
     publication_year: 2020,
     genre_id: 'fantasy',
-    tags: ['Fantasy', 'Fiction'],
+    secondary_genre_id: 'literary-fiction',
+    tags: ['Fantasy', 'Fiction', 'Mystery'],
     description: 'An endless house of statues and tides holds a solitary keeper who records its mysteries in his journals.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrCVE3Y5fxDFfBkUlDchGV8pFV1gnYl1A9jQGSXJjneWJ025ef8xBo2aDlrUd5b0ZxEGVstfBY2EjWecUOcnkYnI-0-7cjR-N24W0Sa7_93dYkdIDCknVkSsw7eyErCKBoIepEVwftbb5mhvgBDzW-3EiD2Fe56opVAZ-ax2OVymA9SVe-nnpBMiaynMQd-I1ydaftRHmY9hbAfNjuUoHmyW7-c_n03JH9qkAoEL4hk1C3ftOucqGCtM',
     published: true
@@ -94,6 +190,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-31-655634-7',
     publication_year: 2018,
     genre_id: 'fantasy',
+    secondary_genre_id: 'historical-fiction',
     tags: ['Fantasy', 'Mythology', 'Fiction'],
     description: 'Banished to the island of Aiaia, the goddess Circe hones her witchcraft and crosses paths with Odysseus.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDtv0yESdHukr6W_3iG6wLyzGczmk7OqpG9yXRgNL1N1GQhSrM970LyWndXPmZRfMvMPGC4pcJoAcWzmcTegUGL0DxcGZi88PUrXze999ShkhcXGQWvb5jHT2DOXwOxE2RMjWakcX-fgI3iHnxiZLf6K0n7UDRTihQwJwc6H1vcjIgFCnMBCsC-8VHgi1EAbCHAQNuzLNxlyL5escCnsB2idr-5-MAoV43mF_T-L5uVtsUt15Z0',
@@ -112,12 +209,142 @@ export const CATALOGUE_BOOKS = [
     published: true
   },
   {
+    id: 'legends-and-lattes',
+    title: 'Legends & Lattes',
+    author: 'Travis Baldree',
+    isbn: '978-1-25-088608-8',
+    publication_year: 2022,
+    genre_id: 'fantasy',
+    secondary_genre_id: 'romance',
+    tags: ['Cozy Fantasy', 'Slow Burn', 'Fantasy', 'Fiction'],
+    description: 'An orc barbarian retires from adventure to open the first coffee shop in a bustling fantasy city.',
+    cover_url: 'https://covers.openlibrary.org/b/id/13028635-L.jpg',
+    published: true
+  },
+  {
+    id: 'poppy-war',
+    title: 'The Poppy War',
+    author: 'R. F. Kuang',
+    isbn: '978-0-06-266256-9',
+    publication_year: 2018,
+    genre_id: 'fantasy',
+    tags: ['Dark Fantasy', 'High Fantasy', 'Fantasy'],
+    description: 'A war orphan earns a place at a prestigious military academy and awakens dangerous shamanic power.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8463552-L.jpg',
+    published: true
+  },
+
+  // === Romance ===
+  {
+    id: 'pride-and-prejudice',
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    isbn: '978-0-14-143951-8',
+    publication_year: 1813,
+    genre_id: 'romance',
+    secondary_genre_id: 'literary-fiction',
+    tags: ['Enemies to Lovers', 'Classic', 'Historical Romance', 'Slow Burn'],
+    description: 'Elizabeth Bennet and Fitzwilliam Darcy navigate family pride, social expectations, and first impressions.',
+    cover_url: 'https://covers.openlibrary.org/b/id/14348537-L.jpg',
+    published: true
+  },
+  {
+    id: 'song-of-achilles',
+    title: 'The Song of Achilles',
+    author: 'Madeline Miller',
+    isbn: '978-0-06-206062-4',
+    publication_year: 2011,
+    genre_id: 'romance',
+    secondary_genre_id: 'historical-fiction',
+    tags: ['Mythology', 'Historical Romance', 'Fiction'],
+    description: 'A retelling of the Trojan War seen through the devotion between Patroclus and Achilles.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7098465-L.jpg',
+    published: true
+  },
+  {
+    id: 'hating-game',
+    title: 'The Hating Game',
+    author: 'Sally Thorne',
+    isbn: '978-0-06-243959-8',
+    publication_year: 2016,
+    genre_id: 'romance',
+    tags: ['Enemies to Lovers', 'Contemporary Romance'],
+    description: 'Two fiercely competitive executive assistants wage an escalating office prank war for a single promotion.',
+    cover_url: 'https://covers.openlibrary.org/b/id/9247684-L.jpg',
+    published: true
+  },
+  {
+    id: 'book-lovers',
+    title: 'Book Lovers',
+    author: 'Emily Henry',
+    isbn: '978-0-59-333483-6',
+    publication_year: 2022,
+    genre_id: 'romance',
+    tags: ['Enemies to Lovers', 'Contemporary Romance', 'Slow Burn'],
+    description: 'A cutthroat literary agent keeps running into her brooding editorial nemesis in a small North Carolina town.',
+    cover_url: 'https://covers.openlibrary.org/b/id/11567819-L.jpg',
+    published: true
+  },
+  {
+    id: 'marriage-portrait',
+    title: 'The Marriage Portrait',
+    author: "Maggie O'Farrell",
+    isbn: '978-0-59-332062-4',
+    publication_year: 2022,
+    genre_id: 'romance',
+    secondary_genre_id: 'historical-fiction',
+    tags: ['Arranged Marriage', 'Historical Romance', 'Fiction'],
+    description: 'Young Lucrezia de’ Medici enters a perilous Renaissance arranged marriage to the Duke of Ferrara.',
+    cover_url: 'https://covers.openlibrary.org/b/id/12941223-L.jpg',
+    published: true
+  },
+  {
+    id: 'viscount-who-loved-me',
+    title: 'The Viscount Who Loved Me',
+    author: 'Julia Quinn',
+    isbn: '978-0-06-314132-2',
+    publication_year: 2000,
+    genre_id: 'romance',
+    secondary_genre_id: 'historical-fiction',
+    tags: ['Enemies to Lovers', 'Historical Romance', 'Arranged Marriage'],
+    description: 'Anthony Bridgerton sets out to marry sensibly—until his bride’s fiercely protective older sister intervenes.',
+    cover_url: 'https://covers.openlibrary.org/b/id/492893-L.jpg',
+    published: true
+  },
+  {
+    id: 'love-hypothesis',
+    title: 'The Love Hypothesis',
+    author: 'Ali Hazelwood',
+    isbn: '978-0-59-333682-3',
+    publication_year: 2021,
+    genre_id: 'romance',
+    tags: ['Slow Burn', 'Contemporary Romance', 'Dark Academia'],
+    description: 'A PhD candidate enters a fake dating arrangement with a famously grumpy young biology professor.',
+    cover_url: 'https://covers.openlibrary.org/b/id/10601402-L.jpg',
+    published: true
+  },
+  {
+    id: 'happy-place',
+    title: 'Happy Place',
+    author: 'Emily Henry',
+    isbn: '978-0-59-344127-5',
+    publication_year: 2023,
+    genre_id: 'romance',
+    tags: ['Second Chance', 'Contemporary Romance'],
+    description: 'Former fiancés pretend to still be together for one last week at their friends’ Maine cottage.',
+    cover_url: 'https://covers.openlibrary.org/b/id/13233403-L.jpg',
+    published: true
+  },
+
+  // === Science Fiction ===
+  {
     id: 'left-hand-of-darkness',
     title: 'The Left Hand of Darkness',
     author: 'Ursula K. Le Guin',
     isbn: '978-0-44-147812-5',
     publication_year: 1969,
     genre_id: 'science-fiction',
+    secondary_genre_id: 'philosophy',
     tags: ['Fiction', 'Philosophy', 'Classic'],
     description: 'A lone human emissary is sent to Winter, an icy alien world whose inhabitants have no fixed gender.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDe94nRqWgZoobF4CQYdyX1JAYYtltDnfHKnpRjmOoOefIb2__r_mhhPCBbPThJXHHilyDq5AhDu72GQszdHttdIFW8AzGWix_oSRvrFuYqepGIKaziPKm_s-68GRaiD1yh0V1AZwK2nmHL1zKUAeHXtNBchxVPsjh0uUtBWrD9NZp2RjlUxPV0_JCBpaGUWhfNNUUG5rVQiaobmWbJlJXa0XiZ2Ytw5otyZMVaQCUtISRCxw4XDB3_Lw',
@@ -130,7 +357,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-44-117271-9',
     publication_year: 1965,
     genre_id: 'science-fiction',
-    tags: ['Classic', 'Adventure', 'Philosophy'],
+    tags: ['Classic', 'Space Opera', 'Adventure', 'Philosophy'],
     description: 'Paul Atreides arrives on the desert planet Arrakis, where politics, ecology, and prophecy collide.',
     cover_url: 'https://covers.openlibrary.org/b/id/11481354-L.jpg',
     published: true
@@ -142,11 +369,65 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-59-313520-4',
     publication_year: 2021,
     genre_id: 'science-fiction',
-    tags: ['Science', 'Adventure', 'Fiction'],
+    secondary_genre_id: 'science',
+    tags: ['Science', 'Adventure', 'Space Opera'],
     description: 'A lone astronaut awakens millions of miles from home with no memory and the fate of Earth on his shoulders.',
     cover_url: 'https://covers.openlibrary.org/b/id/11200092-L.jpg',
     published: true
   },
+  {
+    id: 'nineteen-eighty-four',
+    title: 'Nineteen Eighty-Four',
+    author: 'George Orwell',
+    isbn: '978-0-45-152493-5',
+    publication_year: 1949,
+    genre_id: 'science-fiction',
+    secondary_genre_id: 'philosophy',
+    tags: ['Dystopian', 'Classic', 'Philosophy'],
+    description: 'Winston Smith navigates surveillance, doublethink, and forbidden rebellion in Oceania.',
+    cover_url: 'https://covers.openlibrary.org/b/id/9267242-L.jpg',
+    published: true
+  },
+  {
+    id: 'neuromancer',
+    title: 'Neuromancer',
+    author: 'William Gibson',
+    isbn: '978-0-44-156959-5',
+    publication_year: 1984,
+    genre_id: 'science-fiction',
+    secondary_genre_id: 'technology',
+    tags: ['Cyberpunk', 'Technology', 'Classic'],
+    description: 'A washed-up console cowboy is hired for one last cyberspace heist against a powerful AI.',
+    cover_url: 'https://covers.openlibrary.org/b/id/283860-L.jpg',
+    published: true
+  },
+  {
+    id: 'hyperion',
+    title: 'Hyperion',
+    author: 'Dan Simmons',
+    isbn: '978-0-55-328368-6',
+    publication_year: 1989,
+    genre_id: 'science-fiction',
+    tags: ['Space Opera', 'Adventure', 'Classic'],
+    description: 'Seven pilgrims travel to the Time Tombs on Hyperion, each carrying a story that shapes humanity’s fate.',
+    cover_url: 'https://covers.openlibrary.org/b/id/380332-L.jpg',
+    published: true
+  },
+  {
+    id: 'red-rising',
+    title: 'Red Rising',
+    author: 'Pierce Brown',
+    isbn: '978-0-34-553978-6',
+    publication_year: 2014,
+    genre_id: 'science-fiction',
+    secondary_genre_id: 'fantasy',
+    tags: ['Dystopian', 'Adventure', 'Space Opera'],
+    description: 'Darrow, a low-caste miner on Mars, infiltrates the ruling Gold elite to ignite a revolution.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7316188-L.jpg',
+    published: true
+  },
+
+  // === Mystery & Thriller ===
   {
     id: 'gone-girl',
     title: 'Gone Girl',
@@ -154,7 +435,8 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-30-758837-1',
     publication_year: 2012,
     genre_id: 'mystery-thriller',
-    tags: ['Fiction', 'Psychology'],
+    secondary_genre_id: 'psychology',
+    tags: ['Psychological Thriller', 'Fiction', 'Psychology'],
     description: 'When Amy Dunne disappears on her fifth wedding anniversary, every clue points uncomfortably close to home.',
     cover_url: 'https://covers.openlibrary.org/b/id/8368314-L.jpg',
     published: true
@@ -166,35 +448,63 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-30-745454-6',
     publication_year: 2005,
     genre_id: 'mystery-thriller',
-    tags: ['Fiction', 'Adventure'],
+    tags: ['Psychological Thriller', 'Adventure', 'Fiction'],
     description: 'A disgraced journalist and a brilliant hacker investigate a decades-old disappearance in northern Sweden.',
     cover_url: 'https://covers.openlibrary.org/b/id/9274740-L.jpg',
     published: true
   },
   {
-    id: 'pride-and-prejudice',
-    title: 'Pride and Prejudice',
-    author: 'Jane Austen',
-    isbn: '978-0-14-143951-8',
-    publication_year: 1813,
-    genre_id: 'romance',
-    tags: ['Classic', 'Fiction'],
-    description: 'Elizabeth Bennet and Fitzwilliam Darcy navigate family pride, social expectations, and first impressions.',
-    cover_url: 'https://covers.openlibrary.org/b/id/14348537-L.jpg',
+    id: 'and-then-there-were-none',
+    title: 'And Then There Were None',
+    author: 'Agatha Christie',
+    isbn: '978-0-06-207348-8',
+    publication_year: 1939,
+    genre_id: 'mystery-thriller',
+    tags: ['Whodunit', 'Classic', 'Fiction'],
+    description: 'Ten strangers invited to an isolated island are accused of past crimes—and begin vanishing one by one.',
+    cover_url: 'https://covers.openlibrary.org/b/id/11172296-L.jpg',
     published: true
   },
   {
-    id: 'song-of-achilles',
-    title: 'The Song of Achilles',
-    author: 'Madeline Miller',
-    isbn: '978-0-06-206062-4',
-    publication_year: 2011,
-    genre_id: 'romance',
-    tags: ['Mythology', 'Fiction'],
-    description: 'A retelling of the Trojan War seen through the devotion between Patroclus and Achilles.',
-    cover_url: 'https://covers.openlibrary.org/b/id/7098465-L.jpg',
+    id: 'silent-patient',
+    title: 'The Silent Patient',
+    author: 'Alex Michaelides',
+    isbn: '978-1-25-030169-7',
+    publication_year: 2018,
+    genre_id: 'mystery-thriller',
+    secondary_genre_id: 'psychology',
+    tags: ['Psychological Thriller', 'Psychology'],
+    description: 'A criminal psychotherapist becomes obsessed with uncovering why a famed painter stopped speaking.',
+    cover_url: 'https://covers.openlibrary.org/b/id/9407338-L.jpg',
     published: true
   },
+  {
+    id: 'secret-history',
+    title: 'The Secret History',
+    author: 'Donna Tartt',
+    isbn: '978-1-40-003170-2',
+    publication_year: 1992,
+    genre_id: 'mystery-thriller',
+    secondary_genre_id: 'literary-fiction',
+    tags: ['Dark Academia', 'Psychological Thriller', 'Fiction'],
+    description: 'An elite group of classics students at a Vermont college cross an irreversible line during an ancient rite.',
+    cover_url: 'https://covers.openlibrary.org/b/id/744854-L.jpg',
+    published: true
+  },
+  {
+    id: 'thursday-murder-club',
+    title: 'The Thursday Murder Club',
+    author: 'Richard Osman',
+    isbn: '978-1-98-488096-3',
+    publication_year: 2020,
+    genre_id: 'mystery-thriller',
+    tags: ['Cozy Mystery', 'Whodunit', 'Fiction'],
+    description: 'Four sharp-witted retirees meet weekly to solve cold cases until a real murder lands on their doorstep.',
+    cover_url: 'https://covers.openlibrary.org/b/id/10201431-L.jpg',
+    published: true
+  },
+
+  // === Historical Fiction ===
   {
     id: 'wolf-hall',
     title: 'Wolf Hall',
@@ -214,11 +524,51 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-37-584220-7',
     publication_year: 2005,
     genre_id: 'historical-fiction',
-    tags: ['History', 'Fiction'],
+    tags: ['World War II', 'History', 'Fiction'],
     description: 'In 1939 Germany, young Liesel Meminger finds solace in stolen books and shared words.',
     cover_url: 'https://covers.openlibrary.org/b/id/15267110-L.jpg',
     published: true
   },
+  {
+    id: 'all-the-light-we-cannot-see',
+    title: 'All the Light We Cannot See',
+    author: 'Anthony Doerr',
+    isbn: '978-1-47-674658-6',
+    publication_year: 2014,
+    genre_id: 'historical-fiction',
+    tags: ['World War II', 'History', 'Fiction'],
+    description: 'A blind French girl and a German boy’s paths converge in occupied Saint-Malo during World War II.',
+    cover_url: 'https://covers.openlibrary.org/b/id/14559680-L.jpg',
+    published: true
+  },
+  {
+    id: 'nightingale',
+    title: 'The Nightingale',
+    author: 'Kristin Hannah',
+    isbn: '978-0-31-257722-3',
+    publication_year: 2015,
+    genre_id: 'historical-fiction',
+    secondary_genre_id: 'romance',
+    tags: ['World War II', 'Historical Romance', 'History'],
+    description: 'Two sisters in occupied France take vastly different, courageous paths to resist and survive.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8314147-L.jpg',
+    published: true
+  },
+  {
+    id: 'pachinko',
+    title: 'Pachinko',
+    author: 'Min Jin Lee',
+    isbn: '978-1-45-556392-0',
+    publication_year: 2017,
+    genre_id: 'historical-fiction',
+    secondary_genre_id: 'literary-fiction',
+    tags: ['History', 'Classic', 'Fiction'],
+    description: 'Four generations of a resilient Korean family fight to build a life in twentieth-century Japan.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8044605-L.jpg',
+    published: true
+  },
+
+  // === Literary Fiction ===
   {
     id: 'overstory',
     title: 'The Overstory',
@@ -226,6 +576,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-39-363552-2',
     publication_year: 2018,
     genre_id: 'literary-fiction',
+    secondary_genre_id: 'science',
     tags: ['Fiction', 'Science', 'Nature'],
     description: 'Nine strangers are drawn together by the hidden, centuries-long lives of ancient trees.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrCfqgHktqdx5YsvpnvIGkg7o0UdagXRDtsNTBe3Vo31VWCl4eKO0PDKKzllKADlkk11K4giJkJXXvMqUEVN-NseuvY2OZ70EOXejWibodfC-jb6s9b_I2Wwt0UAE92xCcGEtnvD2V286_o5zk0ayOW74hZ3FJupKSM53V6kbdOOIDCp3B8DHwaLdoPfUZX9IGVSkk74UW42j0-5C25pmfjFMdNgmhtcYc4aivtDD412yE5RW6k2e0eesXE',
@@ -238,7 +589,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-40-007877-6',
     publication_year: 2005,
     genre_id: 'literary-fiction',
-    tags: ['Fiction', 'Philosophy'],
+    tags: ['Fiction', 'Philosophy', 'Dystopian'],
     description: 'Kathy looks back on her quiet childhood at Hailsham boarding school and the fate binding its students.',
     cover_url: 'https://covers.openlibrary.org/b/id/1047334-L.jpg',
     published: true
@@ -250,11 +601,91 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-67-002619-7',
     publication_year: 2016,
     genre_id: 'literary-fiction',
+    secondary_genre_id: 'historical-fiction',
     tags: ['Fiction', 'History'],
     description: 'Sentenced to house arrest inside the Metropol Hotel, Count Alexander Rostov builds a rich life within four walls.',
     cover_url: 'https://covers.openlibrary.org/b/id/11326818-L.jpg',
     published: true
   },
+  {
+    id: 'one-hundred-years-of-solitude',
+    title: 'One Hundred Years of Solitude',
+    author: 'Gabriel García Márquez',
+    isbn: '978-0-06-088328-7',
+    publication_year: 1967,
+    genre_id: 'literary-fiction',
+    tags: ['Magical Realism', 'Classic', 'Fiction'],
+    description: 'The mythic rise and fall of the Buendía family in the isolated town of Macondo.',
+    cover_url: 'https://covers.openlibrary.org/b/id/12627383-L.jpg',
+    published: true
+  },
+  {
+    id: 'rebecca',
+    title: 'Rebecca',
+    author: 'Daphne du Maurier',
+    isbn: '978-0-38-073040-7',
+    publication_year: 1938,
+    genre_id: 'literary-fiction',
+    secondary_genre_id: 'mystery-thriller',
+    tags: ['Gothic', 'Classic', 'Psychological Thriller'],
+    description: 'A young bride arrives at Manderley estate only to find the house haunted by the shadow of its first mistress.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8238729-L.jpg',
+    published: true
+  },
+
+  // === History ===
+  {
+    id: 'sapiens',
+    title: 'Sapiens: A Brief History of Humankind',
+    author: 'Yuval Noah Harari',
+    isbn: '978-0-06-231609-7',
+    publication_year: 2014,
+    genre_id: 'history',
+    secondary_genre_id: 'science',
+    tags: ['History', 'Science', 'Philosophy'],
+    description: 'An exploration of how Homo sapiens came to dominate the Earth through shared myths, agriculture, and science.',
+    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDpjyNOaT-Z3lSd9ma37lbXvh55H384zEP-L0paafxeOtzIwYU4vbsto1nGDmavP9e9GOtdWVWsZ9Vqey5C_WkkXl1uqXL_tUZbS_q0Lo5j6_Unh4wS2LGbhZ-OJfpwyehtG-gUhPmEyiZ481Q4yuCJufV-rCUW0_V8kJNwzZDidJgvPoQF7t1QjTuoOe2WP7EMjWN9EfNEDwqUrMcNFeCgDhHQEH_5NOIZuOjHmTcp2MyToi_GH_UJ',
+    published: true
+  },
+  {
+    id: 'silk-roads',
+    title: 'The Silk Roads: A New History of the World',
+    author: 'Peter Frankopan',
+    isbn: '978-1-10-191237-9',
+    publication_year: 2015,
+    genre_id: 'history',
+    tags: ['History', 'Philosophy'],
+    description: 'A sweeping reassessment of world history centered on the trade routes linking East and West.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8963642-L.jpg',
+    published: true
+  },
+  {
+    id: 'spqr',
+    title: 'SPQR: A History of Ancient Rome',
+    author: 'Mary Beard',
+    isbn: '978-0-87-140423-7',
+    publication_year: 2015,
+    genre_id: 'history',
+    tags: ['Ancient History', 'History'],
+    description: 'A vivid portrait of how Rome grew from an insignificant village into an empire spanning three continents.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7418788-L.jpg',
+    published: true
+  },
+  {
+    id: 'dawn-of-everything',
+    title: 'The Dawn of Everything',
+    author: 'David Graeber & David Wengrow',
+    isbn: '978-0-37-415735-7',
+    publication_year: 2021,
+    genre_id: 'history',
+    secondary_genre_id: 'philosophy',
+    tags: ['Ancient History', 'History', 'Philosophy'],
+    description: 'A bold rethinking of early human societies, cities, and the origins of freedom and inequality.',
+    cover_url: 'https://covers.openlibrary.org/b/id/11359192-L.jpg',
+    published: true
+  },
+
+  // === Biography & Memoir ===
   {
     id: 'braiding-sweetgrass',
     title: 'Braiding Sweetgrass',
@@ -262,7 +693,8 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-57-131356-0',
     publication_year: 2013,
     genre_id: 'biography-memoir',
-    tags: ['Science', 'Philosophy', 'Biography', 'Nature'],
+    secondary_genre_id: 'science',
+    tags: ['Memoir', 'Science', 'Philosophy', 'Biography', 'Nature'],
     description: 'A botanist and Indigenous scholar weaves ecological science with traditional teachings of reciprocity with the land.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrANLa_ZaOsTFKmo9ezTGZQF8DN1SKfVUGHc5dOTvXjxX7smbbhX53vROn_VgrxPjrcYYt1Nx1igY7gL1e4lC_1xNeKdKY0z_kYr5Fp8dovZ_PGmtAs0Cw9rnAc0vMPWgz9ZecQvshe1aebPO2zFGMPD6aBMRsUDTauHS9IJMH5WlaQg4NNd_4IZ0asSqIr5BUJ5sPE3ryTJFwTo1mWHMAwNJ2dO0JiR-fZmu-aJhXp5TXN93Pd0IeAEqcFaMSolOhau1YU6',
     published: true
@@ -274,7 +706,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-39-959050-4',
     publication_year: 2018,
     genre_id: 'biography-memoir',
-    tags: ['Biography', 'Psychology'],
+    tags: ['Memoir', 'Biography', 'Psychology'],
     description: 'Born to survivalists in the mountains of Idaho, Tara Westover sets foot in a classroom for the first time at seventeen.',
     cover_url: 'https://covers.openlibrary.org/b/id/8314077-L.jpg',
     published: true
@@ -286,11 +718,27 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-45-164853-9',
     publication_year: 2011,
     genre_id: 'biography-memoir',
+    secondary_genre_id: 'technology',
     tags: ['Biography', 'Technology', 'Business'],
     description: 'An authorized biography chronicling the obsessive craft, vision, and contradictions of Apple’s co-founder.',
     cover_url: 'https://covers.openlibrary.org/b/id/12374726-L.jpg',
     published: true
   },
+  {
+    id: 'when-breath-becomes-air',
+    title: 'When Breath Becomes Air',
+    author: 'Paul Kalanithi',
+    isbn: '978-0-81-298840-6',
+    publication_year: 2016,
+    genre_id: 'biography-memoir',
+    secondary_genre_id: 'philosophy',
+    tags: ['Memoir', 'Biography', 'Philosophy', 'Psychology'],
+    description: 'A neurosurgeon facing terminal lung cancer reflects on mortality, purpose, and what makes life worth living.',
+    cover_url: 'https://covers.openlibrary.org/b/id/11463139-L.jpg',
+    published: true
+  },
+
+  // === Business ===
   {
     id: 'lean-startup',
     title: 'The Lean Startup',
@@ -298,7 +746,8 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-30-788789-4',
     publication_year: 2011,
     genre_id: 'business',
-    tags: ['Business', 'Technology'],
+    secondary_genre_id: 'technology',
+    tags: ['Startup Strategy', 'Business', 'Technology'],
     description: 'How validated learning and rapid experimentation help teams build products people genuinely need.',
     cover_url: 'https://covers.openlibrary.org/b/id/7104760-L.jpg',
     published: true
@@ -310,11 +759,40 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-06-662099-2',
     publication_year: 2001,
     genre_id: 'business',
-    tags: ['Business', 'Leadership'],
+    secondary_genre_id: 'leadership',
+    tags: ['Business', 'Leadership', 'Startup Strategy'],
     description: 'A long-term study of the disciplined people, thought, and action behind enduring companies.',
     cover_url: 'https://covers.openlibrary.org/b/id/7431270-L.jpg',
     published: true
   },
+  {
+    id: 'zero-to-one',
+    title: 'Zero to One',
+    author: 'Peter Thiel & Blake Masters',
+    isbn: '978-0-80-413929-8',
+    publication_year: 2014,
+    genre_id: 'business',
+    secondary_genre_id: 'technology',
+    tags: ['Startup Strategy', 'Business', 'Technology'],
+    description: 'Notes on startups and how to build companies that create genuinely new value.',
+    cover_url: 'https://covers.openlibrary.org/b/id/9002334-L.jpg',
+    published: true
+  },
+  {
+    id: 'hard-thing-about-hard-things',
+    title: 'The Hard Thing About Hard Things',
+    author: 'Ben Horowitz',
+    isbn: '978-0-06-227320-8',
+    publication_year: 2014,
+    genre_id: 'business',
+    secondary_genre_id: 'leadership',
+    tags: ['Startup Strategy', 'Business', 'Leadership'],
+    description: 'Unvarnished advice on leading companies through crises when there are no easy answers.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7279515-L.jpg',
+    published: true
+  },
+
+  // === Leadership ===
   {
     id: 'leaders-eat-last',
     title: 'Leaders Eat Last',
@@ -322,6 +800,7 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-59-184532-4',
     publication_year: 2014,
     genre_id: 'leadership',
+    secondary_genre_id: 'psychology',
     tags: ['Leadership', 'Business', 'Psychology'],
     description: 'Why teams thrive when leaders create circles of safety, trust, and shared purpose.',
     cover_url: 'https://covers.openlibrary.org/b/id/8246311-L.jpg',
@@ -340,13 +819,42 @@ export const CATALOGUE_BOOKS = [
     published: true
   },
   {
+    id: 'daring-greatly',
+    title: 'Daring Greatly',
+    author: 'Brené Brown',
+    isbn: '978-1-59-240841-2',
+    publication_year: 2012,
+    genre_id: 'leadership',
+    secondary_genre_id: 'psychology',
+    tags: ['Leadership', 'Psychology', 'Habit & Mindset'],
+    description: 'How the courage to be vulnerable transforms leadership, creativity, and connection.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7367250-L.jpg',
+    published: true
+  },
+  {
+    id: 'start-with-why',
+    title: 'Start with Why',
+    author: 'Simon Sinek',
+    isbn: '978-1-59-184644-4',
+    publication_year: 2009,
+    genre_id: 'leadership',
+    secondary_genre_id: 'business',
+    tags: ['Leadership', 'Business'],
+    description: 'How great leaders inspire action by beginning with purpose before process or product.',
+    cover_url: 'https://covers.openlibrary.org/b/id/6395237-L.jpg',
+    published: true
+  },
+
+  // === Psychology ===
+  {
     id: 'thinking-fast-and-slow',
     title: 'Thinking, Fast and Slow',
     author: 'Daniel Kahneman',
     isbn: '978-0-37-427563-1',
     publication_year: 2011,
     genre_id: 'psychology',
-    tags: ['Psychology', 'Science', 'Philosophy'],
+    secondary_genre_id: 'business',
+    tags: ['Behavioral Economics', 'Psychology', 'Science', 'Philosophy'],
     description: 'A landmark tour of the two systems that drive the way we think, judge, and make decisions.',
     cover_url: 'https://covers.openlibrary.org/b/id/13290711-L.jpg',
     published: true
@@ -358,11 +866,40 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-0-80-701427-1',
     publication_year: 1946,
     genre_id: 'psychology',
-    tags: ['Psychology', 'Philosophy', 'Biography'],
+    secondary_genre_id: 'philosophy',
+    tags: ['Psychology', 'Philosophy', 'Memoir', 'Biography'],
     description: 'Psychiatrist Viktor Frankl reflects on survival, human dignity, and the pursuit of meaning.',
     cover_url: 'https://covers.openlibrary.org/b/id/8516506-L.jpg',
     published: true
   },
+  {
+    id: 'predictably-irrational',
+    title: 'Predictably Irrational',
+    author: 'Dan Ariely',
+    isbn: '978-0-06-135324-6',
+    publication_year: 2008,
+    genre_id: 'psychology',
+    secondary_genre_id: 'business',
+    tags: ['Behavioral Economics', 'Psychology', 'Business'],
+    description: 'Experiments revealing the hidden cognitive forces that shape our daily choices and prices.',
+    cover_url: 'https://covers.openlibrary.org/b/id/2314080-L.jpg',
+    published: true
+  },
+  {
+    id: 'body-keeps-the-score',
+    title: 'The Body Keeps the Score',
+    author: 'Bessel van der Kolk',
+    isbn: '978-0-14-312774-1',
+    publication_year: 2014,
+    genre_id: 'psychology',
+    secondary_genre_id: 'science',
+    tags: ['Neuroscience', 'Psychology', 'Science'],
+    description: 'How trauma reshapes mind and body, and the neurobiological paths toward recovery.',
+    cover_url: 'https://covers.openlibrary.org/b/id/8315367-L.jpg',
+    published: true
+  },
+
+  // === Technology ===
   {
     id: 'innovators',
     title: 'The Innovators',
@@ -370,7 +907,8 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-47-670869-0',
     publication_year: 2014,
     genre_id: 'technology',
-    tags: ['Technology', 'History', 'Biography'],
+    secondary_genre_id: 'history',
+    tags: ['AI & Computing', 'Technology', 'History', 'Biography'],
     description: 'The story of the collaborative pioneers—from Ada Lovelace to the web—who built the digital age.',
     cover_url: 'https://covers.openlibrary.org/b/id/7313659-L.jpg',
     published: true
@@ -388,13 +926,29 @@ export const CATALOGUE_BOOKS = [
     published: true
   },
   {
+    id: 'alignment-problem',
+    title: 'The Alignment Problem',
+    author: 'Brian Christian',
+    isbn: '978-0-39-363582-9',
+    publication_year: 2020,
+    genre_id: 'technology',
+    secondary_genre_id: 'philosophy',
+    tags: ['AI & Computing', 'Technology', 'Philosophy'],
+    description: 'How machine learning researchers grapple with making artificial intelligence reflect human values.',
+    cover_url: 'https://covers.openlibrary.org/b/id/10678431-L.jpg',
+    published: true
+  },
+
+  // === Science ===
+  {
     id: 'cosmos',
     title: 'Cosmos',
     author: 'Carl Sagan',
     isbn: '978-0-34-553943-4',
     publication_year: 1980,
     genre_id: 'science',
-    tags: ['Science', 'Philosophy', 'History'],
+    secondary_genre_id: 'philosophy',
+    tags: ['Astrophysics', 'Science', 'Philosophy', 'History'],
     description: 'Carl Sagan traces fifteen billion years of cosmic evolution and humanity’s search for understanding.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrBzXevpb2tE1_GbDcFPs9YJcqPLj5bR3r_qpO0J_l-Q7JdWazU4ntfFgsQf7UaGqFi-8u9dIWvXtXYxsWotFML1qRGXsNG4XvsxRLdCiAIFjdDYeHoDuKHnLSlsJuXnmOQPVl4AvUbN_0UWUm6n2VMpYsD3-xQr-zkNimdRSS13nqeUotkB1RYSmpNUs8COrlu93lgs_Ra-MXeM6kAAw7_XX-CWx_4YHTwVIoo8oextyinSPw50hA',
     published: true
@@ -412,13 +966,41 @@ export const CATALOGUE_BOOKS = [
     published: true
   },
   {
+    id: 'brief-history-of-time',
+    title: 'A Brief History of Time',
+    author: 'Stephen Hawking',
+    isbn: '978-0-55-338016-3',
+    publication_year: 1988,
+    genre_id: 'science',
+    tags: ['Astrophysics', 'Science', 'Classic'],
+    description: 'Stephen Hawking’s accessible journey through black holes, relativity, and the origin of the universe.',
+    cover_url: 'https://covers.openlibrary.org/b/id/10432365-L.jpg',
+    published: true
+  },
+  {
+    id: 'the-gene',
+    title: 'The Gene: An Intimate History',
+    author: 'Siddhartha Mukherjee',
+    isbn: '978-1-47-673350-0',
+    publication_year: 2016,
+    genre_id: 'science',
+    secondary_genre_id: 'history',
+    tags: ['Science', 'History'],
+    description: 'The story of heredity from Mendel’s monastery garden to modern gene editing.',
+    cover_url: 'https://covers.openlibrary.org/b/id/11320163-L.jpg',
+    published: true
+  },
+
+  // === Philosophy ===
+  {
     id: 'meditations',
     title: 'Meditations',
     author: 'Marcus Aurelius',
     isbn: '978-0-14-044933-4',
     publication_year: 180,
     genre_id: 'philosophy',
-    tags: ['Philosophy', 'History', 'Classic'],
+    secondary_genre_id: 'history',
+    tags: ['Stoicism', 'Philosophy', 'History', 'Classic'],
     description: 'Private journals of the Roman emperor reflecting on Stoic duty, stillness, and character.',
     cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDiausGw64GkOEH0nn-90VU3F17Ya29rAIG0qCuOMx2gZzgsTRT55U1yAZj3SI-8HrwzYRsosLkc5Wny4Dtym3WFpL1mUcO7SQAIA1RdcdeTiS5yLivNJ9YaN8PaHVDw6MsER-9eRW5ZWZRQj0RWeLPbIpMMEC1fBwffTYSxDULluYfCVYKAEjaX8I-N4ox0YOIcEns1-hd0HWl0etVgCdEm0rf_FPoPYxHSTaw6uYbl5tTMU7DIe4zx6vEtA',
     published: true
@@ -436,13 +1018,28 @@ export const CATALOGUE_BOOKS = [
     published: true
   },
   {
+    id: 'letters-from-a-stoic',
+    title: 'Letters from a Stoic',
+    author: 'Seneca',
+    isbn: '978-0-14-044210-6',
+    publication_year: 65,
+    genre_id: 'philosophy',
+    tags: ['Stoicism', 'Philosophy', 'Classic'],
+    description: 'Seneca’s timeless letters on friendship, resilience, simplicity, and mastering one’s own mind.',
+    cover_url: 'https://covers.openlibrary.org/b/id/103759-L.jpg',
+    published: true
+  },
+
+  // === Self Development ===
+  {
     id: 'atomic-habits',
     title: 'Atomic Habits',
     author: 'James Clear',
     isbn: '978-0-73-521129-2',
     publication_year: 2018,
     genre_id: 'self-development',
-    tags: ['Psychology', 'Leadership'],
+    secondary_genre_id: 'psychology',
+    tags: ['Habit & Mindset', 'Productivity', 'Psychology', 'Leadership'],
     description: 'An actionable framework for compounding tiny daily habits into remarkable long-term change.',
     cover_url: 'https://covers.openlibrary.org/b/id/12539702-L.jpg',
     published: true
@@ -454,9 +1051,35 @@ export const CATALOGUE_BOOKS = [
     isbn: '978-1-45-558669-1',
     publication_year: 2016,
     genre_id: 'self-development',
-    tags: ['Psychology', 'Technology'],
+    secondary_genre_id: 'technology',
+    tags: ['Productivity', 'Habit & Mindset', 'Psychology', 'Technology'],
     description: 'Rules for focused success in a distracted world through deliberate, uninterrupted concentration.',
     cover_url: 'https://covers.openlibrary.org/b/id/7988607-L.jpg',
+    published: true
+  },
+  {
+    id: 'mindset',
+    title: 'Mindset',
+    author: 'Carol S. Dweck',
+    isbn: '978-0-34-547232-8',
+    publication_year: 2006,
+    genre_id: 'self-development',
+    secondary_genre_id: 'psychology',
+    tags: ['Habit & Mindset', 'Psychology'],
+    description: 'How adopting a growth mindset reshapes learning, resilience, and creative achievement.',
+    cover_url: 'https://covers.openlibrary.org/b/id/746414-L.jpg',
+    published: true
+  },
+  {
+    id: 'essentialism',
+    title: 'Essentialism',
+    author: 'Greg McKeown',
+    isbn: '978-0-80-413738-6',
+    publication_year: 2014,
+    genre_id: 'self-development',
+    tags: ['Productivity', 'Habit & Mindset'],
+    description: 'The disciplined pursuit of less—focusing energy only on what truly matters.',
+    cover_url: 'https://covers.openlibrary.org/b/id/7285986-L.jpg',
     published: true
   }
 ];

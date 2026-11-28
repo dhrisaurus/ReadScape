@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Friend's Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-tertiary': '#7B5815',
+        'light-surface': '#F6ECD4',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+      },
+      borderRadius: { 'xs': '2px', 'sm': '4px', 'DEFAULT': '6px', 'md': '8px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px', '2xl': '48px' },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'book-hover': '200ms', 'state-change': '120ms' },
+      transitionTimingFunction: { 'book-hover': 'cubic-bezier(0.2, 0, 0, 1)', 'state-change': 'ease-out' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    .paper-grain { background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0); background-size: 24px 24px; }
+    .book-cover-shadow { box-shadow: 0 10px 24px -6px rgba(51, 43, 35, 0.26), 0 2px 6px rgba(51, 43, 35, 0.14), inset 3px 0 6px rgba(255, 255, 255, 0.16); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen paper-grain overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl flex-wrap">
+          <a href="../my-library/MyLibrary.html" class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight">ReadScape</a>
+          <nav aria-label="Primary" class="flex items-center gap-lg">
+            <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">My Library</a>
+            <a href="Friends.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-xs">Friends</a>
+            <a href="../reading-rooms/ReadingRooms.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs">Reading Rooms</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm sm:gap-md w-full sm:w-auto justify-end flex-wrap sm:flex-nowrap">
+          <label class="relative flex items-center flex-1 sm:w-64 min-w-0">
+            <span class="sr-only">Search friend's library</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[18px] text-light-outline pointer-events-none">search</span>
+            <input id="library-search" type="search" placeholder="Search title, author, tags..." class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline">
+          </label>
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-lg lg:px-2xl py-xl pb-24">
+      <div class="flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <a href="Friends.html" class="inline-flex items-center gap-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary mb-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Back to Friends</span>
+            </a>
+            <div class="flex items-center gap-sm flex-wrap">
+              <h1 id="friend-heading" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Friend's Library</h1>
+              <span class="font-label text-label-md text-light-on-surface-variant px-sm py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest">Read-only</span>
+            </div>
+          </div>
+          <span id="book-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 books</span>
+        </div>
+
+        <p id="friend-error" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant"></p>
+
+        <!-- Filter Bar -->
+        <div id="filter-bar" class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant/60">
+          <div class="flex flex-wrap items-center gap-xs sm:gap-sm" role="tablist">
+            <button type="button" data-filter="all" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg bg-light-primary text-light-on-primary" aria-selected="true">All</button>
+            <button type="button" data-filter="Want to Read" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container" aria-selected="false">Want to Read</button>
+            <button type="button" data-filter="Reading" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container" aria-selected="false">Reading</button>
+            <button type="button" data-filter="Finished" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container" aria-selected="false">Finished</button>
+            <button type="button" data-filter="Abandoned" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container" aria-selected="false">Abandoned</button>
+            <button type="button" data-filter="Favourites" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center gap-xs" aria-selected="false">
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+              <span>Favourites</span>
+            </button>
+          </div>
+        </div>
+
+        <section aria-label="Friend bookshelf">
+          <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-lg gap-y-xl items-start"></div>
+          <p id="empty-state" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant">No books match your current filter.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService } from '../js/dataService.js';
+    import { renderBookCoverHtml, escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const friendId = new URLSearchParams(window.location.search).get('friend');
+    let friendBooks = [];
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    try {
+      if (!friendId) throw new Error('Friend ID is missing.');
+      const data = await ds.getFriendLibrary(friendId);
+      document.title = `ReadScape — ${data.friend.display_name}'s Library`;
+      document.getElementById('friend-heading').textContent = `${data.friend.display_name}'s Library`;
+      friendBooks = data.books;
+    } catch (err) {
+      document.getElementById('filter-bar').classList.add('hidden');
+      const errEl = document.getElementById('friend-error');
+      errEl.textContent = err.message || 'Unable to view this library.';
+      errEl.classList.remove('hidden');
+      throw err;
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById('library-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('book-count');
+
+      const filtered = friendBooks.filter(book => {
+        if (activeFilter === 'Favourites' && !book.is_favourite) return false;
+        if (activeFilter !== 'all' && activeFilter !== 'Favourites' && book.status !== activeFilter) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const match = book.title.toLowerCase().includes(q) ||
+                        book.author.toLowerCase().includes(q) ||
+                        book.tags.some(t => t.toLowerCase().includes(q));
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'book' : 'books'}`;
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.textContent = friendBooks.length === 0
+          ? "This library doesn't have any books yet."
+          : 'No books match your current filter.';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(book => `
+        <a
+          href="../book-detail/BookDetail.html?book=${encodeURIComponent(book.id)}&friend=${encodeURIComponent(friendId)}"
+          class="book-cover-card group flex flex-col gap-sm rounded-sm"
+        >
+          <div class="relative aspect-[2/3] w-full overflow-hidden rounded-sm book-cover-shadow transition-transform duration-book-hover ease-book-hover group-hover:-translate-y-1.5 bg-light-surface-container">
+            ${renderBookCoverHtml(book)}
+          </div>
+          <div class="flex flex-col gap-xs pt-xs">
+            <span class="font-title text-title-lg text-light-on-surface leading-snug group-hover:text-light-primary">${escapeHtml(book.title)}</span>
+            <p class="font-body text-body-sm text-light-on-surface">${escapeHtml(book.author)}</p>
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(book.status)}</span>
+              ${book.is_favourite ? '<span class="material-symbols-outlined text-[14px] text-light-tertiary" style="font-variation-settings: \'FILL\' 1;" aria-label="Favourite">favorite</span>' : ''}
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        renderBooks();
+      });
+    });
+
+    document.getElementById('library-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderBooks();
+    });
+
+    renderBooks();
+    window.__readscapeReady = true;
+  </script>
+</body></html>
