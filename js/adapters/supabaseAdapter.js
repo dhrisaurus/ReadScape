@@ -1,5 +1,11 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { GENRE_COMBOS } from '../catalogueSeed.js';
+import { CANONICAL_GENRES, CANONICAL_TAGS, GENRE_COMBOS } from '../catalogueSeed.js';
+import {
+  enrichWorldBookDetails,
+  fetchWorldBookById,
+  sanitizeExternalBookId,
+  searchWorldCatalogue
+} from '../openLibrarySearch.js';
 
 const VALID_STATUSES = new Set(['Want to Read', 'Reading', 'Finished', 'Abandoned']);
 
@@ -52,6 +58,26 @@ export function createSupabaseAdapter({ url, anonKey }) {
   async function getGenreMap() {
     const { data } = await supabase.from('genres').select('id, name');
     return new Map((data || []).map(g => [g.id, g.name]));
+  }
+
+  async function fetchAllPublishedCatalogue(orderByTitle = false) {
+    const pageSize = 1000;
+    const allRows = [];
+    for (let from = 0; ; from += pageSize) {
+      let query = supabase
+        .from('catalogue_books')
+        .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
+        .eq('published', true);
+      if (orderByTitle) {
+        query = query.order('title', { ascending: true });
+      }
+      const { data, error } = await query.range(from, from + pageSize - 1);
+      if (error) throw error;
+      if (!data || data.length === 0) break;
+      allRows.push(...data);
+      if (data.length < pageSize) break;
+    }
+    return allRows;
   }
 
   async function ensureProfile(user) {
@@ -239,22 +265,18 @@ export function createSupabaseAdapter({ url, anonKey }) {
       );
       const activeComboTags = new Set(activeCombos.map(c => c.tag));
 
-      const [genreMap, booksRes, libRes] = await Promise.all([
+      const [genreMap, catalogueRows, libRes] = await Promise.all([
         getGenreMap(),
-        supabase
-          .from('catalogue_books')
-          .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
-          .eq('published', true),
+        fetchAllPublishedCatalogue(false),
         supabase
           .from('user_library_books')
           .select('book_id, status')
           .eq('user_id', user.id)
       ]);
-      if (booksRes.error) throw booksRes.error;
       if (libRes.error) throw libRes.error;
 
       const libMap = new Map((libRes.data || []).map(r => [r.book_id, r.status]));
-      return (booksRes.data || [])
+      return catalogueRows
         .map(row => mapCatalogueBook(row, genreMap))
         .map(book => {
           const matchesPrimary = selectedGenres.has(book.genre_id);
@@ -286,26 +308,21 @@ export function createSupabaseAdapter({ url, anonKey }) {
 
     async searchCatalogue(query, { subgenre = '' } = {}) {
       const user = await requireAuthUser();
-      const [genreMap, booksRes, libRes] = await Promise.all([
+      const [genreMap, catalogueRows, libRes] = await Promise.all([
         getGenreMap(),
-        supabase
-          .from('catalogue_books')
-          .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
-          .eq('published', true)
-          .order('title', { ascending: true }),
+        fetchAllPublishedCatalogue(true),
         supabase
           .from('user_library_books')
           .select('book_id, status')
           .eq('user_id', user.id)
       ]);
-      if (booksRes.error) throw booksRes.error;
       if (libRes.error) throw libRes.error;
 
       const libMap = new Map((libRes.data || []).map(r => [r.book_id, r.status]));
       const q = (query || '').trim().toLowerCase();
       const sg = (subgenre || '').trim().toLowerCase();
 
-      return (booksRes.data || [])
+      return catalogueRows
         .map(row => mapCatalogueBook(row, genreMap))
         .filter(book => {
           if (sg && !book.tags.some(t => t.toLowerCase() === sg)) return false;
@@ -324,6 +341,86 @@ export function createSupabaseAdapter({ url, anonKey }) {
           in_library: libMap.has(book.id),
           library_status: libMap.get(book.id) || null
         }));
+    },
+
+    async searchWorld(query, { subgenre = '', limit = 15, signal } = {}) {
+      const user = await requireAuthUser();
+      const [existingRes, libRes] = await Promise.all([
+        supabase.from('catalogue_books').select('id, title, author').eq('published', true),
+        supabase.from('user_library_books').select('book_id, status').eq('user_id', user.id)
+      ]);
+      const excludeBooks = existingRes.data || [];
+      const libMap = new Map((libRes.data || []).map(r => [r.book_id, r.status]));
+      const books = await searchWorldCatalogue(query, {
+        limit,
+        excludeBooks,
+        subgenre,
+        signal
+      });
+      return books.map(book => ({
+        ...book,
+        in_library: libMap.has(book.id),
+        library_status: libMap.get(book.id) || null
+      }));
+    },
+
+    async ensureCatalogueBook(bookInput) {
+      await requireAuthUser();
+      const targetId = bookInput?.id || sanitizeExternalBookId(bookInput?.openlibrary_key);
+      if (!targetId) throw new Error('Invalid book metadata.');
+
+      const { data: existing } = await supabase
+        .from('catalogue_books')
+        .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
+        .eq('id', targetId)
+        .maybeSingle();
+
+      if (existing) {
+        const genreMap = await getGenreMap();
+        return mapCatalogueBook(existing, genreMap);
+      }
+
+      const enriched = await enrichWorldBookDetails({ ...bookInput, id: targetId });
+      const canonicalTagSet = new Set(CANONICAL_TAGS.map(t => t.toLowerCase()));
+      const validTags = (enriched.tags || []).filter(t => canonicalTagSet.has(String(t).toLowerCase()));
+      const genreId = CANONICAL_GENRES.some(g => g.id === enriched.genre_id) ? enriched.genre_id : 'fiction';
+      const secGenreId =
+        enriched.secondary_genre_id &&
+        enriched.secondary_genre_id !== genreId &&
+        CANONICAL_GENRES.some(g => g.id === enriched.secondary_genre_id)
+          ? enriched.secondary_genre_id
+          : null;
+
+      const { error } = await supabase.rpc('import_catalogue_book', {
+        p_id: targetId,
+        p_title: (enriched.title || 'Untitled Book').trim(),
+        p_author: (enriched.author || 'Unknown Author').trim(),
+        p_isbn: (enriched.isbn || '').trim(),
+        p_publication_year: enriched.publication_year ?? null,
+        p_genre_id: genreId,
+        p_secondary_genre_id: secGenreId,
+        p_description: enriched.description || '',
+        p_cover_url: enriched.cover_url || '',
+        p_tags: validTags.length ? validTags : ['Fiction']
+      });
+      if (error) throw new Error(error.message);
+
+      const { data: savedRow } = await supabase
+        .from('catalogue_books')
+        .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
+        .eq('id', targetId)
+        .maybeSingle();
+      if (savedRow) {
+        const genreMap = await getGenreMap();
+        return mapCatalogueBook(savedRow, genreMap);
+      }
+      return {
+        ...enriched,
+        id: targetId,
+        genre_id: genreId,
+        secondary_genre_id: secGenreId,
+        tags: validTags.length ? validTags : ['Fiction']
+      };
     },
 
     async listLibraryBooks() {
@@ -365,9 +462,15 @@ export function createSupabaseAdapter({ url, anonKey }) {
       return Array.from(new Set((data || []).map(r => r.name)));
     },
 
-    async addBookToLibrary(bookId, status = 'Want to Read') {
+    async addBookToLibrary(bookId, status = 'Want to Read', bookData = null) {
       const cleanStatus = VALID_STATUSES.has(status) ? status : 'Want to Read';
       const user = await requireAuthUser();
+      if (bookData || String(bookId).startsWith('ol-')) {
+        const source = bookData || await fetchWorldBookById(bookId);
+        if (source) {
+          await this.ensureCatalogueBook(source);
+        }
+      }
 
       const { data: existing, error: fetchErr } = await supabase
         .from('user_library_books')
@@ -434,6 +537,17 @@ export function createSupabaseAdapter({ url, anonKey }) {
       ]);
 
       if (bookRes.error) throw bookRes.error;
+      if (!bookRes.data && String(bookId).startsWith('ol-')) {
+        const externalBook = await fetchWorldBookById(bookId);
+        if (!externalBook) return null;
+        return {
+          book: externalBook,
+          libraryEntry: null,
+          tags: [...externalBook.tags],
+          notes: '',
+          quotes: []
+        };
+      }
       if (!bookRes.data) return null;
       if (libRes.error) throw libRes.error;
       if (noteRes.error) throw noteRes.error;
@@ -482,6 +596,10 @@ export function createSupabaseAdapter({ url, anonKey }) {
 
     async saveBookNotes(bookId, content) {
       const user = await requireAuthUser();
+      if (String(bookId).startsWith('ol-')) {
+        const externalBook = await fetchWorldBookById(bookId);
+        if (externalBook) await this.ensureCatalogueBook(externalBook);
+      }
       const { error } = await supabase
         .from('book_notes')
         .upsert(
@@ -496,6 +614,10 @@ export function createSupabaseAdapter({ url, anonKey }) {
       const txt = (quote_text || '').trim();
       if (!txt) throw new Error('Quote text cannot be empty.');
       const user = await requireAuthUser();
+      if (String(bookId).startsWith('ol-')) {
+        const externalBook = await fetchWorldBookById(bookId);
+        if (externalBook) await this.ensureCatalogueBook(externalBook);
+      }
       const { data, error } = await supabase
         .from('book_quotes')
         .insert({
@@ -522,12 +644,9 @@ export function createSupabaseAdapter({ url, anonKey }) {
 
     async getSimilarBooks(bookId) {
       const user = await requireAuthUser();
-      const [genreMap, booksRes, dismissedRes, libRes] = await Promise.all([
+      const [genreMap, catalogueRows, dismissedRes, libRes] = await Promise.all([
         getGenreMap(),
-        supabase
-          .from('catalogue_books')
-          .select('*, genres!catalogue_books_genre_id_fkey(name), catalogue_book_tags(tags(name))')
-          .eq('published', true),
+        fetchAllPublishedCatalogue(false),
         supabase
           .from('dismissed_recommendations')
           .select('recommended_book_id')
@@ -539,11 +658,10 @@ export function createSupabaseAdapter({ url, anonKey }) {
           .eq('user_id', user.id)
       ]);
 
-      if (booksRes.error) throw booksRes.error;
       if (dismissedRes.error) throw dismissedRes.error;
       if (libRes.error) throw libRes.error;
 
-      const catalogue = (booksRes.data || []).map(row => mapCatalogueBook(row, genreMap));
+      const catalogue = catalogueRows.map(row => mapCatalogueBook(row, genreMap));
       const source = catalogue.find(b => b.id === bookId);
       if (!source) return [];
 
@@ -773,8 +891,14 @@ export function createSupabaseAdapter({ url, anonKey }) {
         });
     },
 
-    async createReadingRoom({ name, bookId, startDate, endDate, invitedFriendIds = [] }) {
+    async createReadingRoom({ name, bookId, startDate, endDate, invitedFriendIds = [], bookData = null }) {
       const user = await requireAuthUser();
+      if (bookData || String(bookId).startsWith('ol-')) {
+        const source = bookData || await fetchWorldBookById(bookId);
+        if (source) {
+          await this.ensureCatalogueBook(source);
+        }
+      }
       const { data: room, error } = await supabase
         .from('reading_rooms')
         .insert({

@@ -195,7 +195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col gap-xs">
           <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Add Book</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant">Search by title, author, ISBN, or sub-genre. Cover art and publication details are retrieved from the ReadScape catalogue.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Search the ReadScape catalogue or millions of books worldwide by title, author, ISBN, or sub-genre. Cover art and details are retrieved automatically.</p>
         </div>
 
         <!-- Search Input + Sub-genre / Trope Dropdown -->
@@ -203,7 +203,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label class="relative flex items-center flex-1" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search">
             <span class="sr-only">Search by title, author, or ISBN</span>
             <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[20px] text-light-outline pointer-events-none">search</span>
-            <input id="add-book-search" type="search" value="" placeholder="Search by title, author, ISBN, or trope..." class="w-full min-h-[48px] pl-2xl pr-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="add-book-search" type="search" value="" placeholder="Search any book worldwide by title, author, ISBN, or trope..." class="w-full min-h-[48px] pl-2xl pr-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
           </label>
           <select id="subgenre-filter" aria-label="Filter by sub-genre or trope" class="min-h-[48px] sm:w-56 rounded border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             <option value="">All sub-genres &amp; tropes</option>
@@ -215,6 +215,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 id="results-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Catalogue</h2>
 
           <div id="search-results" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+        </div>
+
+        <!-- Worldwide Open Library Results (shown when searching 2+ characters) -->
+        <div id="world-results-section" class="hidden flex-col gap-md pt-md border-t border-light-outline-variant/70">
+          <div class="flex flex-wrap items-center justify-between gap-xs">
+            <h2 id="world-results-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Worldwide Search · Open Library</h2>
+            <span id="world-results-status" class="font-body text-body-sm text-light-outline"></span>
+          </div>
+          <div id="world-results" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
         </div>
 
       </div>
@@ -238,6 +247,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const subgenreSelect = document.getElementById('subgenre-filter');
     const resultsEl = document.getElementById('search-results');
     const headingEl = document.getElementById('results-heading');
+    const worldSectionEl = document.getElementById('world-results-section');
+    const worldResultsEl = document.getElementById('world-results');
+    const worldStatusEl = document.getElementById('world-results-status');
+    const worldBookMap = new Map();
+    let worldAbortController = null;
+    let worldSearchSeq = 0;
 
     const allTags = await ds.listAllTags();
     allTags.forEach(tag => {
@@ -247,22 +262,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       subgenreSelect.appendChild(opt);
     });
 
-    async function renderResults(query, subgenre) {
-      const books = await ds.searchCatalogue(query, { subgenre });
-      headingEl.textContent = (query.trim() || subgenre)
-        ? `Results (${books.length})`
-        : `ReadScape Catalogue (${books.length})`;
-
-      if (books.length === 0) {
-        resultsEl.innerHTML = `
-          <p class="py-lg font-body text-body-md text-light-on-surface-variant">
-            No matching books found in the ReadScape catalogue.
-          </p>
-        `;
-        return;
-      }
-
-      resultsEl.innerHTML = books.map(book => `
+    function renderBookRowHtml(book, isWorld = false) {
+      const btnAttr = isWorld ? `data-world-add-id="${escapeHtml(book.id)}"` : `data-add-id="${escapeHtml(book.id)}"`;
+      const btnClass = isWorld ? 'world-add-result-btn' : 'add-result-btn';
+      return `
         <div class="py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
           <div class="flex items-start gap-md">
             <a href="${getBookDetailUrl(book.id)}" class="w-16 aspect-[2/3] rounded-xs overflow-hidden book-cover-shadow shrink-0 bg-light-surface-container block">
@@ -283,8 +286,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </select>
             <button
               type="button"
-              data-add-id="${escapeHtml(book.id)}"
-              class="add-result-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg ${
+              ${btnAttr}
+              class="${btnClass} min-h-[44px] px-md py-xs rounded font-label text-label-lg ${
                 book.in_library
                   ? 'bg-light-secondary-container text-light-on-secondary-container'
                   : 'bg-light-primary text-light-on-primary hover:bg-deep-forest'
@@ -292,16 +295,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             >${book.in_library ? 'Added ✓' : 'Add'}</button>
           </div>
         </div>
-      `).join('');
+      `;
+    }
 
-      resultsEl.querySelectorAll('.add-result-btn').forEach(btn => {
+    function wireAddButtons(containerEl, selector, getBookData) {
+      containerEl.querySelectorAll(selector).forEach(btn => {
         btn.addEventListener('click', async () => {
-          const bookId = btn.dataset.addId;
-          const select = resultsEl.querySelector(`[data-status-for="${CSS.escape(bookId)}"]`);
+          const bookId = btn.dataset.addId || btn.dataset.worldAddId;
+          const select = containerEl.querySelector(`[data-status-for="${CSS.escape(bookId)}"]`);
           const status = select ? select.value : 'Want to Read';
           btn.disabled = true;
           try {
-            await ds.addBookToLibrary(bookId, status);
+            const bookData = getBookData ? getBookData(bookId) : null;
+            await ds.addBookToLibrary(bookId, status, bookData);
             btn.textContent = 'Added ✓';
             btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
             btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
@@ -312,12 +318,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
+    async function renderWorldResults(query, subgenre) {
+      const cleanQ = (query || '').trim();
+      if (worldAbortController) {
+        worldAbortController.abort();
+        worldAbortController = null;
+      }
+      if (cleanQ.length < 2) {
+        worldSectionEl.classList.add('hidden');
+        worldSectionEl.classList.remove('flex');
+        worldResultsEl.innerHTML = '';
+        worldStatusEl.textContent = '';
+        return;
+      }
+
+      const seq = ++worldSearchSeq;
+      worldAbortController = new AbortController();
+      worldSectionEl.classList.remove('hidden');
+      worldSectionEl.classList.add('flex');
+      worldStatusEl.textContent = 'Searching Open Library…';
+      worldResultsEl.innerHTML = '';
+
+      try {
+        const worldBooks = await ds.searchWorld(cleanQ, {
+          subgenre,
+          limit: 12,
+          signal: worldAbortController.signal
+        });
+        if (seq !== worldSearchSeq) return;
+
+        worldBookMap.clear();
+        worldBooks.forEach(b => worldBookMap.set(b.id, b));
+
+        if (worldBooks.length === 0) {
+          worldStatusEl.textContent = '0 additional matches';
+          worldResultsEl.innerHTML = `
+            <p class="py-md font-body text-body-sm text-light-outline">
+              No additional Open Library results matched your search${subgenre ? ` with tag "${escapeHtml(subgenre)}"` : ''}.
+            </p>
+          `;
+          return;
+        }
+
+        worldStatusEl.textContent = `${worldBooks.length} matches`;
+        worldResultsEl.innerHTML = worldBooks.map(book => renderBookRowHtml(book, true)).join('');
+        wireAddButtons(worldResultsEl, '.world-add-result-btn', id => worldBookMap.get(id) || null);
+      } catch (err) {
+        if (err?.name === 'AbortError' || seq !== worldSearchSeq) return;
+        worldStatusEl.textContent = 'Offline or unavailable';
+        worldResultsEl.innerHTML = `
+          <p class="py-md font-body text-body-sm text-light-outline">
+            Worldwide Open Library search is currently unavailable. Showing ReadScape catalogue results above.
+          </p>
+        `;
+      }
+    }
+
+    async function renderResults(query, subgenre) {
+      const books = await ds.searchCatalogue(query, { subgenre });
+      headingEl.textContent = (query.trim() || subgenre)
+        ? `ReadScape Catalogue Matches (${books.length})`
+        : `ReadScape Catalogue (${books.length})`;
+
+      if (books.length === 0) {
+        resultsEl.innerHTML = `
+          <p class="py-lg font-body text-body-md text-light-on-surface-variant">
+            ${(query || '').trim().length >= 2
+              ? 'Not yet in the local ReadScape shelf — check Worldwide Search below.'
+              : 'No matching books found in the ReadScape catalogue. Type at least 2 characters to search millions of books worldwide.'}
+          </p>
+        `;
+      } else {
+        resultsEl.innerHTML = books.map(book => renderBookRowHtml(book, false)).join('');
+        wireAddButtons(resultsEl, '.add-result-btn', null);
+      }
+
+      renderWorldResults(query, subgenre);
+    }
+
     let searchTimer = null;
     searchInput.addEventListener('input', () => {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         renderResults(searchInput.value, subgenreSelect.value);
-      }, 120);
+      }, 220);
     });
     subgenreSelect.addEventListener('change', () => {
       renderResults(searchInput.value, subgenreSelect.value);

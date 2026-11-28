@@ -200,10 +200,13 @@ globalThis.tailwind.config = {
     const roomBookSearch = document.getElementById('room-book-search');
     const roomBookResults = document.getElementById('room-book-results');
     const selectedBookBanner = document.getElementById('selected-room-book');
+    const bookLookupMap = new Map(catalogue.map(b => [b.id, b]));
     let selectedBookId = '';
+    let roomWorldAbort = null;
+    let roomSearchSeq = 0;
 
     function renderSelectedBookBanner() {
-      const book = catalogue.find(b => b.id === selectedBookId);
+      const book = bookLookupMap.get(selectedBookId);
       if (!book) {
         selectedBookBanner.classList.add('hidden');
         selectedBookBanner.classList.remove('flex');
@@ -228,40 +231,91 @@ globalThis.tailwind.config = {
       });
     }
 
-    async function renderBookChoices(query) {
-      const matches = await ds.searchCatalogue(query);
-      if (matches.length === 0) {
-        roomBookResults.innerHTML = `<p class="p-md font-body text-body-sm text-light-on-surface-variant">No matching books in the ReadScape catalogue.</p>`;
-        return;
-      }
-      roomBookResults.innerHTML = matches.slice(0, 15).map(b => {
-        const isSel = b.id === selectedBookId;
-        return `
-          <button
-            type="button"
-            data-pick-book="${escapeHtml(b.id)}"
-            class="w-full text-left px-md py-sm flex items-center justify-between gap-md hover:bg-light-surface-container-low ${isSel ? 'bg-light-surface-container-low' : ''}"
-          >
-            <div class="flex items-center gap-sm min-w-0">
-              <div class="w-9 aspect-[2/3] rounded-xs overflow-hidden shrink-0 bg-light-surface-container">${renderBookCoverHtml(b)}</div>
-              <div class="min-w-0">
-                <p class="font-title text-title-lg text-light-on-surface truncate">${escapeHtml(b.title)}</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant truncate">${escapeHtml(b.author)} · ${escapeHtml(b.genre_name)}</p>
-                ${b.description ? `<p class="font-body text-body-sm text-light-outline line-clamp-1">${escapeHtml(b.description)}</p>` : ''}
-              </div>
+    function renderRoomBookOptionHtml(b) {
+      const isSel = b.id === selectedBookId;
+      return `
+        <button
+          type="button"
+          data-pick-book="${escapeHtml(b.id)}"
+          class="w-full text-left px-md py-sm flex items-center justify-between gap-md hover:bg-light-surface-container-low ${isSel ? 'bg-light-surface-container-low' : ''}"
+        >
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-9 aspect-[2/3] rounded-xs overflow-hidden shrink-0 bg-light-surface-container">${renderBookCoverHtml(b)}</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-lg text-light-on-surface truncate">${escapeHtml(b.title)}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate">${escapeHtml(b.author)} · ${escapeHtml(b.genre_name)}</p>
+              ${b.description ? `<p class="font-body text-body-sm text-light-outline line-clamp-1">${escapeHtml(b.description)}</p>` : ''}
             </div>
-            <span class="font-label text-label-md ${isSel ? 'text-light-primary' : 'text-light-outline'} shrink-0">${isSel ? 'Selected ✓' : 'Select'}</span>
-          </button>
-        `;
-      }).join('');
+          </div>
+          <span class="font-label text-label-md ${isSel ? 'text-light-primary' : 'text-light-outline'} shrink-0">${isSel ? 'Selected ✓' : 'Select'}</span>
+        </button>
+      `;
+    }
 
+    function wireRoomBookButtons() {
       roomBookResults.querySelectorAll('[data-pick-book]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedBookId = btn.dataset.pickBook;
           renderSelectedBookBanner();
-          renderBookChoices(roomBookSearch.value);
+          roomBookResults.querySelectorAll('[data-pick-book]').forEach(other => {
+            const isSel = other.dataset.pickBook === selectedBookId;
+            other.classList.toggle('bg-light-surface-container-low', isSel);
+            const badge = other.querySelector('span:last-child');
+            if (badge) {
+              badge.textContent = isSel ? 'Selected ✓' : 'Select';
+              badge.className = `font-label text-label-md ${isSel ? 'text-light-primary' : 'text-light-outline'} shrink-0`;
+            }
+          });
         });
       });
+    }
+
+    async function renderBookChoices(query) {
+      if (roomWorldAbort) {
+        roomWorldAbort.abort();
+        roomWorldAbort = null;
+      }
+      const seq = ++roomSearchSeq;
+      const cleanQ = (query || '').trim();
+      const matches = await ds.searchCatalogue(query);
+      matches.forEach(b => bookLookupMap.set(b.id, b));
+
+      if (matches.length === 0 && cleanQ.length < 2) {
+        roomBookResults.innerHTML = `<p class="p-md font-body text-body-sm text-light-on-surface-variant">No matching books in the ReadScape catalogue. Type 2+ characters to search worldwide via Open Library.</p>`;
+        return;
+      }
+
+      let html = matches.slice(0, 12).map(renderRoomBookOptionHtml).join('');
+      if (cleanQ.length >= 2) {
+        html += `<div id="room-world-heading" class="px-md py-xs bg-light-surface-container-low font-label text-label-md text-light-outline uppercase tracking-wider">Searching Worldwide (Open Library)…</div>`;
+      }
+      roomBookResults.innerHTML = html;
+      wireRoomBookButtons();
+
+      if (cleanQ.length >= 2) {
+        roomWorldAbort = new AbortController();
+        try {
+          const worldMatches = await ds.searchWorld(cleanQ, { limit: 8, signal: roomWorldAbort.signal });
+          if (seq !== roomSearchSeq) return;
+          worldMatches.forEach(b => bookLookupMap.set(b.id, b));
+
+          const heading = document.getElementById('room-world-heading');
+          if (!heading) return;
+          if (worldMatches.length === 0) {
+            heading.textContent = matches.length === 0
+              ? 'No matching books found on Open Library.'
+              : 'Worldwide (Open Library) · 0 additional matches';
+          } else {
+            heading.textContent = `Worldwide (Open Library) · ${worldMatches.length} matches`;
+            heading.insertAdjacentHTML('afterend', worldMatches.map(renderRoomBookOptionHtml).join(''));
+            wireRoomBookButtons();
+          }
+        } catch (err) {
+          if (err?.name === 'AbortError' || seq !== roomSearchSeq) return;
+          const heading = document.getElementById('room-world-heading');
+          if (heading) heading.textContent = 'Worldwide Open Library search unavailable offline';
+        }
+      }
     }
 
     let roomSearchTimer = null;
@@ -269,7 +323,7 @@ globalThis.tailwind.config = {
       clearTimeout(roomSearchTimer);
       roomSearchTimer = setTimeout(() => {
         renderBookChoices(roomBookSearch.value);
-      }, 100);
+      }, 220);
     });
     renderBookChoices('');
 
@@ -350,7 +404,8 @@ globalThis.tailwind.config = {
           bookId: selectedBookId,
           startDate: document.getElementById('room-start').value,
           endDate: document.getElementById('room-end').value,
-          invitedFriendIds
+          invitedFriendIds,
+          bookData: bookLookupMap.get(selectedBookId) || null
         });
         window.location.href = `ReadingRoomDetail.html?room=${encodeURIComponent(room.id)}`;
       } catch (err) {

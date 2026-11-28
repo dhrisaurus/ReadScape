@@ -1,4 +1,10 @@
 import { CANONICAL_GENRES, CANONICAL_TAGS, CATALOGUE_BOOKS, GENRE_COMBOS } from '../catalogueSeed.js';
+import {
+  enrichWorldBookDetails,
+  fetchWorldBookById,
+  sanitizeExternalBookId,
+  searchWorldCatalogue
+} from '../openLibrarySearch.js';
 
 const STORAGE_KEY = 'readscape_v1_state';
 const SESSION_KEY = 'readscape_v1_session';
@@ -17,7 +23,8 @@ function createEmptyState() {
     friendships: [], // { id, requester_id, addressee_id, status, created_at, updated_at }
     readingRooms: [], // { id, name, book_id, creator_id, start_date, end_date, created_at, updated_at }
     readingRoomMembers: [], // { room_id, user_id, invite_status, reading_status, joined_at }
-    readingRoomReviews: [] // { id, room_id, user_id, rating, review_text, created_at, updated_at }
+    readingRoomReviews: [], // { id, room_id, user_id, rating, review_text, created_at, updated_at }
+    customCatalogueBooks: [] // Imported Open Library books persisted in local mode
   };
 }
 
@@ -85,8 +92,9 @@ function genreNameById(genreId) {
   return CANONICAL_GENRES.find(g => g.id === genreId)?.name || genreId;
 }
 
-function getPublishedCatalogue() {
-  return CATALOGUE_BOOKS.filter(b => b.published).map(b => ({
+function getPublishedCatalogue(state = readState()) {
+  const combined = [...CATALOGUE_BOOKS, ...(state.customCatalogueBooks || [])];
+  return combined.filter(b => b.published).map(b => ({
     ...b,
     genre_name: genreNameById(b.genre_id),
     secondary_genre_name: b.secondary_genre_id ? genreNameById(b.secondary_genre_id) : ''
@@ -410,11 +418,84 @@ export function createLocalAdapter() {
       return Array.from(tagSet).sort((a, b) => a.localeCompare(b));
     },
 
-    async addBookToLibrary(bookId, status = 'Want to Read') {
-      const cleanStatus = VALID_STATUSES.has(status) ? status : 'Want to Read';
+    async searchWorld(query, { subgenre = '', limit = 15, signal } = {}) {
       const state = readState();
       const user = requireUser(state);
-      const book = getPublishedCatalogue().find(b => b.id === bookId);
+      const userLib = state.userLibrary[user.id] || {};
+      const existing = getPublishedCatalogue(state);
+      const books = await searchWorldCatalogue(query, {
+        limit,
+        excludeBooks: existing,
+        subgenre,
+        signal
+      });
+      return books.map(book => ({
+        ...book,
+        in_library: Boolean(userLib[book.id]),
+        library_status: userLib[book.id]?.status || null
+      }));
+    },
+
+    async ensureCatalogueBook(bookInput) {
+      const state = readState();
+      requireUser(state);
+      const targetId = bookInput?.id || sanitizeExternalBookId(bookInput?.openlibrary_key);
+      if (!targetId) throw new Error('Invalid book metadata.');
+
+      const existing = getPublishedCatalogue(state).find(b => b.id === targetId);
+      if (existing) return existing;
+
+      const enriched = await enrichWorldBookDetails({ ...bookInput, id: targetId });
+      const canonicalTagSet = new Set(CANONICAL_TAGS.map(t => t.toLowerCase()));
+      const validTags = (enriched.tags || []).filter(t => canonicalTagSet.has(String(t).toLowerCase()));
+      const genreExists = CANONICAL_GENRES.some(g => g.id === enriched.genre_id);
+      const secGenreExists =
+        enriched.secondary_genre_id &&
+        enriched.secondary_genre_id !== enriched.genre_id &&
+        CANONICAL_GENRES.some(g => g.id === enriched.secondary_genre_id);
+
+      const saved = {
+        id: targetId,
+        title: (enriched.title || 'Untitled Book').trim(),
+        author: (enriched.author || 'Unknown Author').trim(),
+        isbn: (enriched.isbn || '').trim(),
+        publication_year: enriched.publication_year ?? null,
+        genre_id: genreExists ? enriched.genre_id : 'fiction',
+        secondary_genre_id: secGenreExists ? enriched.secondary_genre_id : null,
+        tags: validTags.length ? validTags : ['Fiction'],
+        description: enriched.description || '',
+        cover_url: enriched.cover_url || '',
+        published: true
+      };
+
+      if (!Array.isArray(state.customCatalogueBooks)) {
+        state.customCatalogueBooks = [];
+      }
+      if (!state.customCatalogueBooks.some(b => b.id === saved.id)) {
+        state.customCatalogueBooks.push(saved);
+        writeState(state);
+      }
+
+      return {
+        ...saved,
+        genre_name: genreNameById(saved.genre_id),
+        secondary_genre_name: saved.secondary_genre_id ? genreNameById(saved.secondary_genre_id) : ''
+      };
+    },
+
+    async addBookToLibrary(bookId, status = 'Want to Read', bookData = null) {
+      const cleanStatus = VALID_STATUSES.has(status) ? status : 'Want to Read';
+      let state = readState();
+      const user = requireUser(state);
+      let book = getPublishedCatalogue(state).find(b => b.id === bookId);
+      if (!book && (bookData || String(bookId).startsWith('ol-'))) {
+        const source = bookData || await fetchWorldBookById(bookId);
+        if (source) {
+          await this.ensureCatalogueBook(source);
+          state = readState();
+          book = getPublishedCatalogue(state).find(b => b.id === bookId);
+        }
+      }
       if (!book) throw new Error('Book not found in ReadScape catalogue.');
 
       if (!state.userLibrary[user.id]) state.userLibrary[user.id] = {};
@@ -441,7 +522,10 @@ export function createLocalAdapter() {
     async getBookDetail(bookId) {
       const state = readState();
       const user = requireUser(state);
-      const book = getPublishedCatalogue().find(b => b.id === bookId);
+      let book = getPublishedCatalogue(state).find(b => b.id === bookId);
+      if (!book && String(bookId).startsWith('ol-')) {
+        book = await fetchWorldBookById(bookId);
+      }
       if (!book) return null;
 
       const userLib = state.userLibrary[user.id] || {};
@@ -480,8 +564,15 @@ export function createLocalAdapter() {
     },
 
     async saveBookNotes(bookId, content) {
-      const state = readState();
+      let state = readState();
       const user = requireUser(state);
+      if (String(bookId).startsWith('ol-') && !getPublishedCatalogue(state).some(b => b.id === bookId)) {
+        const externalBook = await fetchWorldBookById(bookId);
+        if (externalBook) {
+          await this.ensureCatalogueBook(externalBook);
+          state = readState();
+        }
+      }
       if (!state.bookNotes[user.id]) state.bookNotes[user.id] = {};
       state.bookNotes[user.id][bookId] = content ?? '';
       writeState(state);
@@ -491,8 +582,15 @@ export function createLocalAdapter() {
     async addBookQuote(bookId, { quote_text, page_number }) {
       const txt = (quote_text || '').trim();
       if (!txt) throw new Error('Quote text cannot be empty.');
-      const state = readState();
+      let state = readState();
       const user = requireUser(state);
+      if (String(bookId).startsWith('ol-') && !getPublishedCatalogue(state).some(b => b.id === bookId)) {
+        const externalBook = await fetchWorldBookById(bookId);
+        if (externalBook) {
+          await this.ensureCatalogueBook(externalBook);
+          state = readState();
+        }
+      }
       if (!state.bookQuotes[user.id]) state.bookQuotes[user.id] = {};
       if (!state.bookQuotes[user.id][bookId]) state.bookQuotes[user.id][bookId] = [];
       const entry = {
@@ -772,7 +870,7 @@ export function createLocalAdapter() {
         .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
     },
 
-    async createReadingRoom({ name, bookId, startDate, endDate, invitedFriendIds = [] }) {
+    async createReadingRoom({ name, bookId, startDate, endDate, invitedFriendIds = [], bookData = null }) {
       const cleanName = (name || '').trim();
       if (!cleanName || !bookId || !startDate || !endDate) {
         throw new Error('Please enter a club name, book, start date, and target finish date.');
@@ -780,9 +878,17 @@ export function createLocalAdapter() {
       if (endDate < startDate) {
         throw new Error('End date cannot be earlier than start date.');
       }
-      const state = readState();
+      let state = readState();
       const user = requireUser(state);
-      const book = getPublishedCatalogue().find(b => b.id === bookId);
+      let book = getPublishedCatalogue(state).find(b => b.id === bookId);
+      if (!book && (bookData || String(bookId).startsWith('ol-'))) {
+        const source = bookData || await fetchWorldBookById(bookId);
+        if (source) {
+          await this.ensureCatalogueBook(source);
+          state = readState();
+          book = getPublishedCatalogue(state).find(b => b.id === bookId);
+        }
+      }
       if (!book) throw new Error('Selected book was not found in the ReadScape catalogue.');
 
       const now = new Date().toISOString();
