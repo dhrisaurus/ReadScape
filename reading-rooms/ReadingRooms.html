@@ -116,13 +116,9 @@ globalThis.tailwind.config = {
         <h2 class="font-headline text-headline-md text-light-on-surface">Start a Book Club</h2>
         <form id="create-room-form" class="flex flex-col gap-md" onsubmit="return false;">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-            <label class="flex flex-col gap-xs">
+            <label class="flex flex-col gap-xs sm:col-span-2">
               <span class="font-label text-label-md text-light-on-surface-variant">Reading Room name</span>
               <input id="room-name" type="text" required placeholder="e.g. Winter Romantasy Read" class="min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
-            </label>
-            <label class="flex flex-col gap-xs">
-              <span class="font-label text-label-md text-light-on-surface-variant">Book</span>
-              <select id="room-book" required class="min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface"></select>
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-light-on-surface-variant">Start date</span>
@@ -132,6 +128,18 @@ globalThis.tailwind.config = {
               <span class="font-label text-label-md text-light-on-surface-variant">Target finish date</span>
               <input id="room-end" type="date" required class="min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface tabular-nums">
             </label>
+          </div>
+
+          <!-- Search Bar to Choose Book -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant">Choose a book</span>
+            <label class="relative flex items-center">
+              <span class="sr-only">Search catalogue for a book</span>
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[18px] text-light-outline pointer-events-none">search</span>
+              <input id="room-book-search" type="search" placeholder="Search by title, author, ISBN, or sub-genre (e.g. Harry Potter, Percy Jackson)..." class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <div id="selected-room-book" class="hidden items-center justify-between gap-sm rounded border border-light-primary bg-light-surface-container-low px-md py-sm"></div>
+            <div id="room-book-results" class="max-h-56 overflow-y-auto rounded border border-light-outline-variant bg-light-surface divide-y divide-light-outline-variant/60"></div>
           </div>
 
           <div class="flex flex-col gap-xs">
@@ -189,10 +197,80 @@ globalThis.tailwind.config = {
       ds.listFriendships()
     ]);
 
-    const bookSelect = document.getElementById('room-book');
-    bookSelect.innerHTML = catalogue.map(b =>
-      `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`
-    ).join('');
+    const roomBookSearch = document.getElementById('room-book-search');
+    const roomBookResults = document.getElementById('room-book-results');
+    const selectedBookBanner = document.getElementById('selected-room-book');
+    let selectedBookId = '';
+
+    function renderSelectedBookBanner() {
+      const book = catalogue.find(b => b.id === selectedBookId);
+      if (!book) {
+        selectedBookBanner.classList.add('hidden');
+        selectedBookBanner.classList.remove('flex');
+        return;
+      }
+      selectedBookBanner.classList.remove('hidden');
+      selectedBookBanner.classList.add('flex');
+      selectedBookBanner.innerHTML = `
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-8 aspect-[2/3] rounded-xs overflow-hidden shrink-0 bg-light-surface-container">${renderBookCoverHtml(book)}</div>
+          <div class="min-w-0">
+            <p class="font-title text-title-lg text-deep-forest truncate">${escapeHtml(book.title)}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">${escapeHtml(book.author)}</p>
+          </div>
+        </div>
+        <button type="button" id="clear-selected-book" class="font-label text-label-md text-light-outline hover:text-light-error shrink-0">Change</button>
+      `;
+      document.getElementById('clear-selected-book').addEventListener('click', () => {
+        selectedBookId = '';
+        renderSelectedBookBanner();
+        renderBookChoices(roomBookSearch.value);
+      });
+    }
+
+    async function renderBookChoices(query) {
+      const matches = await ds.searchCatalogue(query);
+      if (matches.length === 0) {
+        roomBookResults.innerHTML = `<p class="p-md font-body text-body-sm text-light-on-surface-variant">No matching books in the ReadScape catalogue.</p>`;
+        return;
+      }
+      roomBookResults.innerHTML = matches.slice(0, 15).map(b => {
+        const isSel = b.id === selectedBookId;
+        return `
+          <button
+            type="button"
+            data-pick-book="${escapeHtml(b.id)}"
+            class="w-full text-left px-md py-sm flex items-center justify-between gap-md hover:bg-light-surface-container-low ${isSel ? 'bg-light-surface-container-low' : ''}"
+          >
+            <div class="flex items-center gap-sm min-w-0">
+              <div class="w-9 aspect-[2/3] rounded-xs overflow-hidden shrink-0 bg-light-surface-container">${renderBookCoverHtml(b)}</div>
+              <div class="min-w-0">
+                <p class="font-title text-title-lg text-light-on-surface truncate">${escapeHtml(b.title)}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant truncate">${escapeHtml(b.author)} · ${escapeHtml(b.genre_name)}</p>
+              </div>
+            </div>
+            <span class="font-label text-label-md ${isSel ? 'text-light-primary' : 'text-light-outline'} shrink-0">${isSel ? 'Selected ✓' : 'Select'}</span>
+          </button>
+        `;
+      }).join('');
+
+      roomBookResults.querySelectorAll('[data-pick-book]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedBookId = btn.dataset.pickBook;
+          renderSelectedBookBanner();
+          renderBookChoices(roomBookSearch.value);
+        });
+      });
+    }
+
+    let roomSearchTimer = null;
+    roomBookSearch.addEventListener('input', () => {
+      clearTimeout(roomSearchTimer);
+      roomSearchTimer = setTimeout(() => {
+        renderBookChoices(roomBookSearch.value);
+      }, 100);
+    });
+    renderBookChoices('');
 
     const inviteBox = document.getElementById('invite-friends-list');
     if (friendState.friends.length === 0) {
@@ -263,9 +341,12 @@ globalThis.tailwind.config = {
       const invitedFriendIds = Array.from(document.querySelectorAll('.invite-friend-cb:checked')).map(cb => cb.value);
 
       try {
+        if (!selectedBookId) {
+          throw new Error('Please search and select a book for this Reading Room.');
+        }
         const room = await ds.createReadingRoom({
           name: document.getElementById('room-name').value,
-          bookId: bookSelect.value,
+          bookId: selectedBookId,
           startDate: document.getElementById('room-start').value,
           endDate: document.getElementById('room-end').value,
           invitedFriendIds
