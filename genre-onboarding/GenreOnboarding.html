@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — What do you like to read?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'primary-10': '#012112',
+        'primary-20': '#173626',
+        'primary-30': '#2E4D3C',
+        'primary-80': '#ACCFB8',
+        'primary-90': '#C7EBD3',
+        'primary-95': '#D5F9E1',
+        'secondary-30': '#394C2A',
+        'secondary-80': '#B7CEA2',
+        'secondary-90': '#D2EABC',
+        'tertiary-40': '#7B5815',
+        'tertiary-80': '#EFBF73',
+        'tertiary-95': '#FFEEDA',
+        'neutral-30': '#5F4028',
+        'neutral-80': '#EABE9E',
+        'neutral-90': '#FFDCC4',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-surface': '#F6ECD4',
+        'light-surface-dim': '#EADBC0',
+        'light-surface-bright': '#FDF8EC',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+        'light-on-error': '#FDF8EC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'book-hover': '200ms',
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'book-hover': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'book-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .bookplate-tile {
+      box-shadow: 0 4px 12px -4px rgba(46, 37, 29, 0.10);
+    }
+    .bookplate-tile:hover {
+      box-shadow: 0 8px 18px -6px rgba(46, 37, 29, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="relative min-h-[1024px] paper-grain overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-page afternoon golden-hour fantasy forest background -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-center mix-blend-multiply opacity-35">
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 68% 60% at 52% 48%, rgba(246, 236, 212, 0.82) 0%, rgba(246, 236, 212, 0.58) 65%, rgba(246, 236, 212, 0.42) 100%);"></div>
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="fairy-glow-onb" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="1"></stop>
+            <stop offset="35%" stop-color="#F5DFAF" stop-opacity="0.75"></stop>
+            <stop offset="100%" stop-color="#D99B38" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="145" r="12" fill="url(#fairy-glow-onb)"></circle>
+        <circle cx="110" cy="145" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="82" cy="480" r="13" fill="url(#fairy-glow-onb)"></circle>
+        <circle cx="82" cy="480" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="1065" cy="185" r="12" fill="url(#fairy-glow-onb)"></circle>
+        <circle cx="1065" cy="185" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="1140" cy="690" r="13" fill="url(#fairy-glow-onb)"></circle>
+        <circle cx="1140" cy="690" r="2.6" fill="#FFFDF2"></circle>
+      </svg>
+    </div>
+
+    <!-- Consistent ReadScape Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-5xl mx-auto px-lg lg:px-2xl py-md flex items-center justify-between gap-md">
+        <a href="../index.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
+          <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
+        </a>
+        <div class="flex items-center gap-md">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Library Setup</span>
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[36px] px-sm py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Onboarding Content -->
+    <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-lg lg:px-2xl py-xl pb-24 flex flex-col justify-center">
+
+      <!-- STATE 3: GENRE SELECTION -->
+      <section id="genre-selection-view" class="flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs max-w-prose">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">What do you like to read?</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Choose at least 3 genres. We&#39;ll use these to recommend books for you.
+          </p>
+        </div>
+
+        <!-- Bookplate / Library Label Grid -->
+        <div id="genre-grid" class="grid grid-cols-2 md:grid-cols-3 gap-md" role="group" aria-label="Select at least 3 genres">
+          <!-- Rendered dynamically from GENRES catalogue -->
+        </div>
+
+        <!-- Counter + Continue Action (No Skip) -->
+        <div class="pt-lg border-t border-light-outline-variant/70 flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <span id="selection-counter" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            0 of 3 minimum selected
+          </span>
+
+          <button id="continue-btn" type="button" disabled data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-xl py-sm rounded border border-light-outline-variant bg-light-surface-container-high text-light-on-surface-variant cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 4: ONBOARDING COMPLETE CONFIRMATION -->
+      <section id="onboarding-complete-view" class="hidden max-w-lg mx-auto w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-xl text-center flex flex-col items-center gap-lg shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+            Your ReadScape is ready
+          </h1>
+          <p id="selected-summary" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Initial recommendations are prepared from your selected genres.
+          </p>
+        </div>
+
+        <a href="../recommendations/RecommendedForYou.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-xs min-h-[44px] px-xl py-sm rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">View recommendations →</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService } from '../js/dataService.js';
+    import { escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: false });
+    if (!session) throw new Error('Redirecting');
+
+    if (session.profile.onboarding_completed) {
+      window.location.replace('../my-library/MyLibrary.html');
+      throw new Error('Redirecting');
+    }
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const GENRES = await ds.listGenres();
+    const selectedGenreIds = new Set(await ds.getUserGenres());
+    const genreGrid = document.getElementById('genre-grid');
+    const counterEl = document.getElementById('selection-counter');
+    const continueBtn = document.getElementById('continue-btn');
+
+    function updateCounterAndButton() {
+      const count = selectedGenreIds.size;
+      if (count < 3) {
+        counterEl.textContent = `${count} of 3 minimum selected`;
+        continueBtn.disabled = true;
+        continueBtn.dataset.componentId = 'button-primary-disabled';
+        continueBtn.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-high', 'text-light-on-surface-variant', 'cursor-not-allowed');
+        continueBtn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
+      } else {
+        counterEl.textContent = `${count} genres selected`;
+        continueBtn.disabled = false;
+        continueBtn.dataset.componentId = 'button-primary';
+        continueBtn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-high', 'text-light-on-surface-variant', 'cursor-not-allowed');
+        continueBtn.classList.add('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
+      }
+    }
+
+    function renderGenres() {
+      genreGrid.innerHTML = GENRES.map(genre => {
+        const isSelected = selectedGenreIds.has(genre.id);
+        return `
+          <button
+            type="button"
+            data-genre-id="${escapeHtml(genre.id)}"
+            aria-pressed="${isSelected ? 'true' : 'false'}"
+            class="bookplate-tile relative min-h-[84px] p-md rounded-sm border text-center flex items-center justify-center transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
+              isSelected
+                ? 'border-light-primary bg-light-primary-container/50 text-deep-forest'
+                : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-outline hover:bg-light-surface-container-low'
+            }"
+          >
+            <!-- Inner bookplate hairline frame -->
+            <span class="pointer-events-none absolute inset-1.5 border ${isSelected ? 'border-light-primary/30' : 'border-light-outline-variant/40'} rounded-xs" aria-hidden="true"></span>
+            ${isSelected ? '<span class="material-symbols-outlined absolute top-2 right-2 text-[16px] text-light-primary" aria-hidden="true">check</span>' : ''}
+            <span class="relative font-title text-title-lg ${isSelected ? 'font-bold text-deep-forest' : 'text-light-on-surface'} leading-snug text-balance">${escapeHtml(genre.name)}</span>
+          </button>
+        `;
+      }).join('');
+
+      genreGrid.querySelectorAll('[data-genre-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.genreId;
+          if (selectedGenreIds.has(id)) selectedGenreIds.delete(id);
+          else selectedGenreIds.add(id);
+          renderGenres();
+          updateCounterAndButton();
+        });
+      });
+    }
+
+    continueBtn.addEventListener('click', async () => {
+      if (selectedGenreIds.size < 3) return;
+      continueBtn.disabled = true;
+      try {
+        await ds.saveOnboardingGenres(Array.from(selectedGenreIds));
+        const selectedNames = GENRES
+          .filter(g => selectedGenreIds.has(g.id))
+          .map(g => g.name)
+          .join(', ');
+
+        document.getElementById('selected-summary').textContent = `Based on ${selectedNames}.`;
+        document.getElementById('genre-selection-view').classList.add('hidden');
+        document.getElementById('onboarding-complete-view').classList.remove('hidden');
+      } catch (err) {
+        continueBtn.disabled = false;
+        counterEl.textContent = err.message || 'Could not save your genres. Please try again.';
+      }
+    });
+
+    renderGenres();
+    updateCounterAndButton();
+  </script>
+
+
+</body></html>

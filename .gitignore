@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+js/config.local.js
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

@@ -1,0 +1,681 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Sapiens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'primary-10': '#012112',
+        'primary-20': '#173626',
+        'primary-30': '#2E4D3C',
+        'primary-80': '#ACCFB8',
+        'primary-90': '#C7EBD3',
+        'primary-95': '#D5F9E1',
+        'secondary-30': '#394C2A',
+        'secondary-80': '#B7CEA2',
+        'secondary-90': '#D2EABC',
+        'tertiary-40': '#7B5815',
+        'tertiary-80': '#EFBF73',
+        'tertiary-95': '#FFEEDA',
+        'neutral-30': '#5F4028',
+        'neutral-80': '#EABE9E',
+        'neutral-90': '#FFDCC4',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-surface': '#F6ECD4',
+        'light-surface-dim': '#EADBC0',
+        'light-surface-bright': '#FDF8EC',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+        'light-on-error': '#FDF8EC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'book-hover': '200ms',
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'book-hover': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'book-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .book-cover-shadow {
+      box-shadow: 0 16px 36px -8px rgba(51, 43, 35, 0.32), 0 4px 10px rgba(51, 43, 35, 0.16), inset 4px 0 8px rgba(255, 255, 255, 0.18);
+    }
+    .rec-cover-shadow {
+      box-shadow: 0 10px 24px -6px rgba(51, 43, 35, 0.24), 0 2px 6px rgba(51, 43, 35, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="relative min-h-[1024px] paper-grain overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-page afternoon golden-hour fantasy forest background -->
+    <div class="pointer-events-none absolute inset-0 z-0 hidden sm:block overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-center mix-blend-multiply opacity-35">
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 68% 60% at 52% 48%, rgba(246, 236, 212, 0.80) 0%, rgba(246, 236, 212, 0.56) 65%, rgba(246, 236, 212, 0.42) 100%);"></div>
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="fairy-glow-detail" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="1"></stop>
+            <stop offset="35%" stop-color="#F5DFAF" stop-opacity="0.75"></stop>
+            <stop offset="100%" stop-color="#D99B38" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="145" r="12" fill="url(#fairy-glow-detail)"></circle>
+        <circle cx="110" cy="145" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="82" cy="480" r="13" fill="url(#fairy-glow-detail)"></circle>
+        <circle cx="82" cy="480" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="1065" cy="185" r="12" fill="url(#fairy-glow-detail)"></circle>
+        <circle cx="1065" cy="185" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="1140" cy="690" r="13" fill="url(#fairy-glow-detail)"></circle>
+        <circle cx="1140" cy="690" r="2.6" fill="#FFFDF2"></circle>
+      </svg>
+    </div>
+
+    <!-- App Shell Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl">
+          <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
+            <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
+          </a>
+          <nav aria-label="Primary">
+            <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm sm:gap-md">
+          <a href="../my-library/MyLibrary.html" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Search</span>
+          </a>
+
+          <a href="../add-book/AddBook.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Book</span>
+          </a>
+
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Book Detail Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-lg lg:px-2xl py-xl pb-24">
+      <div class="mb-lg">
+        <a href="../my-library/MyLibrary.html" class="inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary min-h-[44px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to My Library</span>
+        </a>
+      </div>
+
+      <p id="book-not-found" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant">
+        Book not found. <a href="../my-library/MyLibrary.html" class="text-light-primary underline">Return to My Library</a>.
+      </p>
+
+      <!-- 2-Column Spacious Book Detail -->
+      <div id="book-detail-layout" class="grid grid-cols-1 md:grid-cols-12 gap-xl lg:gap-2xl items-start">
+
+        <!-- LEFT: Large Actual Book Cover -->
+        <div class="md:col-span-4 lg:col-span-4 flex flex-col items-center md:items-start">
+          <div id="book-cover-frame" class="w-56 sm:w-64 md:w-full max-w-[300px] aspect-[2/3] rounded-sm overflow-hidden book-cover-shadow bg-light-surface-container">
+          </div>
+          <p id="book-isbn-year" class="mt-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></p>
+        </div>
+
+        <!-- RIGHT: Metadata, Personal Controls, Notes & Quotes, Recommendations -->
+        <div class="md:col-span-8 lg:col-span-8 flex flex-col gap-xl">
+
+          <!-- Title & Author -->
+          <div class="flex flex-col gap-xs">
+            <h1 id="book-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"></h1>
+            <p id="book-author" class="font-headline text-headline-sm text-light-on-surface-variant"></p>
+          </div>
+
+          <!-- Reading Status, Dates, Rating & Favourite -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg pb-lg border-b border-light-outline-variant/70">
+            <!-- Status Dropdown -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Reading status</span>
+              <select id="reading-status" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Want to Read">Want to Read</option>
+                <option value="Reading">Reading</option>
+                <option value="Finished">Finished</option>
+                <option value="Abandoned">Abandoned</option>
+              </select>
+            </label>
+
+            <!-- Interactive Rating & Favourite -->
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Your rating &amp; favourite</span>
+              <div class="flex flex-wrap items-center gap-md min-h-[44px]">
+                <div id="star-rating" class="flex items-center gap-xs" role="radiogroup" aria-label="Book rating">
+                  <button type="button" data-star="1" aria-label="Rate 1 star" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
+                  <button type="button" data-star="2" aria-label="Rate 2 stars" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
+                  <button type="button" data-star="3" aria-label="Rate 3 stars" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
+                  <button type="button" data-star="4" aria-label="Rate 4 stars" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
+                  <button type="button" data-star="5" aria-label="Rate 5 stars" class="star-btn w-8 h-8 flex items-center justify-center text-[22px] text-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">☆</button>
+                </div>
+
+                <button id="favourite-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span id="favourite-heart" class="text-light-tertiary text-[18px]" aria-hidden="true">♡</span>
+                  <span data-design-text-token="label-lg">Favourite</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Started Date -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Started</span>
+              <input id="started-date" type="date" value="" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-xs font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <!-- Finished Date -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Finished</span>
+              <input id="finished-date" type="date" value="" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-xs font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <!-- Tags Multi-select Dropdown + Selected Tags -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <div class="relative" id="detail-tag-wrapper">
+                <button id="detail-tag-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+                  <span>Tags</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="detail-tag-menu" class="hidden absolute left-0 mt-xs w-64 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-sm shadow-lg z-30">
+                  <div id="detail-tag-options" class="max-h-56 overflow-y-auto flex flex-col gap-xs"></div>
+                  <div class="mt-sm pt-sm border-t border-light-outline-variant/70 flex items-center gap-xs">
+                    <input id="detail-new-tag" type="text" placeholder="New tag..." class="w-full min-h-[36px] px-sm py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface">
+                    <button id="detail-create-tag" type="button" class="shrink-0 min-h-[36px] px-sm py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">+ Create</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="active-tags-list" class="flex flex-wrap items-center gap-xs">
+                <!-- Active tag chips rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Content: Notes | Quotes -->
+          <section class="flex flex-col gap-md">
+            <div class="flex items-center gap-lg border-b border-light-outline-variant/70" role="tablist" aria-label="Personal book journal">
+              <button id="tab-notes" type="button" role="tab" aria-selected="true" class="min-h-[44px] px-xs font-headline text-headline-md text-light-primary border-b-2 border-light-primary">Notes</button>
+              <button id="tab-quotes" type="button" role="tab" aria-selected="false" class="min-h-[44px] px-xs font-headline text-headline-md text-light-on-surface-variant hover:text-light-on-surface">Quotes</button>
+            </div>
+
+            <!-- Notes Panel (Journal Page Feel) -->
+            <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" class="flex flex-col gap-sm">
+              <label for="book-notes" class="sr-only">Personal notes</label>
+              <textarea id="book-notes" rows="6" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg font-body text-body-lg text-light-on-surface leading-relaxed placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary" placeholder="Write your thoughts, reflections, or marginalia..."></textarea>
+              <div class="flex items-center justify-between">
+                <span id="notes-saved-indicator" class="font-body text-body-sm text-light-outline">Saved in journal</span>
+              </div>
+            </div>
+
+            <!-- Quotes Panel -->
+            <div id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" class="hidden flex flex-col gap-md">
+              <div id="quotes-list" class="flex flex-col gap-md">
+                <!-- Quotes populated by JS -->
+              </div>
+
+              <form id="add-quote-form" class="flex flex-col gap-sm p-md rounded-md border border-light-outline-variant bg-light-surface-container-low" onsubmit="return false;">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Add a quote</span>
+                  <textarea id="quote-text-input" rows="2" placeholder="Enter a passage you want to remember..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-sm font-body text-body-md text-light-on-surface"></textarea>
+                </label>
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <label class="flex items-center gap-sm">
+                    <span class="font-label text-label-md text-light-on-surface-variant">Page</span>
+                    <input id="quote-page-input" type="text" placeholder="e.g. 112" class="w-24 min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest px-sm py-xs font-mono text-mono-sm text-light-on-surface tabular-nums">
+                  </label>
+                  <button type="submit" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-forest">
+                    <span>Add Quote</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Recommendations: Only revealed when user clicks Recommend Similar Books -->
+          <section class="pt-lg border-t border-light-outline-variant/70 flex flex-col gap-lg">
+            <div>
+              <button id="recommend-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Recommend Similar Books</span>
+              </button>
+            </div>
+
+            <div id="recommendations-panel" class="hidden flex flex-col gap-md">
+              <h2 id="similar-heading" class="font-headline text-headline-md text-light-on-surface">Similar Books</h2>
+              <div id="similar-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-lg items-start"></div>
+              <p id="similar-empty" class="hidden font-body text-body-md text-light-on-surface-variant">No similar published books found right now.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService, getBookDetailUrl } from '../js/dataService.js';
+    import { renderBookCoverHtml, escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const bookId = params.get('book');
+
+    const notFoundEl = document.getElementById('book-not-found');
+    const layoutEl = document.getElementById('book-detail-layout');
+
+    const detail = bookId ? await ds.getBookDetail(bookId) : null;
+    if (!detail) {
+      layoutEl.classList.add('hidden');
+      notFoundEl.classList.remove('hidden');
+      throw new Error('Book not found');
+    }
+
+    const { book, libraryEntry } = detail;
+    document.title = `ReadScape — ${book.title}`;
+    document.getElementById('book-cover-frame').innerHTML = renderBookCoverHtml(book, { loading: 'eager' });
+    const metaParts = [];
+    if (book.isbn) metaParts.push(`ISBN ${book.isbn}`);
+    if (book.publication_year) metaParts.push(String(book.publication_year));
+    document.getElementById('book-isbn-year').textContent = metaParts.join(' · ');
+    document.getElementById('book-title').textContent = book.title;
+    document.getElementById('book-author').textContent = book.author;
+
+    // Status & Dates
+    const statusEl = document.getElementById('reading-status');
+    const startedEl = document.getElementById('started-date');
+    const finishedEl = document.getElementById('finished-date');
+
+    statusEl.value = libraryEntry?.status || 'Want to Read';
+    startedEl.value = libraryEntry?.started_at || '';
+    finishedEl.value = libraryEntry?.finished_at || '';
+
+    statusEl.addEventListener('change', async () => {
+      await ds.updateLibraryBook(book.id, { status: statusEl.value });
+    });
+    startedEl.addEventListener('change', async () => {
+      await ds.updateLibraryBook(book.id, { started_at: startedEl.value || null });
+    });
+    finishedEl.addEventListener('change', async () => {
+      await ds.updateLibraryBook(book.id, { finished_at: finishedEl.value || null });
+    });
+
+    // Interactive Rating (0/null renders 5 empty stars ☆ ☆ ☆ ☆ ☆)
+    let currentRating = Number(libraryEntry?.rating || 0);
+    const starBtns = document.querySelectorAll('.star-btn');
+    function updateStars(rating) {
+      starBtns.forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.textContent = val <= rating ? '★' : '☆';
+      });
+    }
+    updateStars(currentRating);
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        currentRating = Number(btn.dataset.star);
+        updateStars(currentRating);
+        await ds.updateLibraryBook(book.id, { rating: currentRating });
+      });
+    });
+
+    // Interactive Favourite
+    let isFavourite = Boolean(libraryEntry?.is_favourite);
+    const favBtn = document.getElementById('favourite-btn');
+    const favHeart = document.getElementById('favourite-heart');
+    function updateFavUI() {
+      favBtn.setAttribute('aria-pressed', isFavourite ? 'true' : 'false');
+      favHeart.textContent = isFavourite ? '♥' : '♡';
+    }
+    updateFavUI();
+
+    favBtn.addEventListener('click', async () => {
+      isFavourite = !isFavourite;
+      updateFavUI();
+      await ds.updateLibraryBook(book.id, { is_favourite: isFavourite });
+    });
+
+    // Interactive Tags
+    let availableTags = await ds.listAllTags();
+    let bookTags = new Set(detail.tags || []);
+
+    async function persistTags() {
+      await ds.setUserBookTags(book.id, Array.from(bookTags));
+    }
+
+    function renderActiveTagChips() {
+      const container = document.getElementById('active-tags-list');
+      container.innerHTML = Array.from(bookTags).map(tag => `
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+          <span>${escapeHtml(tag)}</span>
+          <button type="button" data-remove-tag="${escapeHtml(tag)}" aria-label="Remove ${escapeHtml(tag)}" class="text-light-outline hover:text-light-on-surface">×</button>
+        </span>
+      `).join('');
+      container.querySelectorAll('[data-remove-tag]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          bookTags.delete(btn.dataset.removeTag);
+          renderDetailTags();
+          await persistTags();
+        });
+      });
+    }
+
+    function renderDetailTags() {
+      const optionsEl = document.getElementById('detail-tag-options');
+      optionsEl.innerHTML = availableTags.map(tag => `
+        <label class="flex items-center gap-sm px-sm py-xs rounded hover:bg-light-surface-container-low cursor-pointer">
+          <input type="checkbox" value="${escapeHtml(tag)}" ${bookTags.has(tag) ? 'checked' : ''} class="detail-tag-cb rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-md text-light-on-surface">${escapeHtml(tag)}</span>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('.detail-tag-cb').forEach(cb => {
+        cb.addEventListener('change', async (e) => {
+          if (e.target.checked) bookTags.add(e.target.value);
+          else bookTags.delete(e.target.value);
+          renderActiveTagChips();
+          await persistTags();
+        });
+      });
+
+      renderActiveTagChips();
+    }
+
+    const detailTagBtn = document.getElementById('detail-tag-btn');
+    const detailTagMenu = document.getElementById('detail-tag-menu');
+    detailTagBtn.addEventListener('click', () => {
+      const hidden = detailTagMenu.classList.toggle('hidden');
+      detailTagBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    });
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('detail-tag-wrapper').contains(e.target)) {
+        detailTagMenu.classList.add('hidden');
+        detailTagBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.getElementById('detail-create-tag').addEventListener('click', async () => {
+      const input = document.getElementById('detail-new-tag');
+      const val = input.value.trim();
+      if (!val) return;
+      const created = await ds.createUserTag(val);
+      if (created) {
+        availableTags = await ds.listAllTags();
+        bookTags.add(created);
+        input.value = '';
+        renderDetailTags();
+        await persistTags();
+      }
+    });
+    renderDetailTags();
+
+    // Notes | Quotes tabs
+    const tabNotes = document.getElementById('tab-notes');
+    const tabQuotes = document.getElementById('tab-quotes');
+    const panelNotes = document.getElementById('panel-notes');
+    const panelQuotes = document.getElementById('panel-quotes');
+
+    tabNotes.addEventListener('click', () => {
+      tabNotes.setAttribute('aria-selected', 'true');
+      tabQuotes.setAttribute('aria-selected', 'false');
+      tabNotes.classList.add('text-light-primary', 'border-b-2', 'border-light-primary');
+      tabNotes.classList.remove('text-light-on-surface-variant');
+      tabQuotes.classList.remove('text-light-primary', 'border-b-2', 'border-light-primary');
+      tabQuotes.classList.add('text-light-on-surface-variant');
+      panelNotes.classList.remove('hidden');
+      panelQuotes.classList.add('hidden');
+    });
+
+    tabQuotes.addEventListener('click', () => {
+      tabQuotes.setAttribute('aria-selected', 'true');
+      tabNotes.setAttribute('aria-selected', 'false');
+      tabQuotes.classList.add('text-light-primary', 'border-b-2', 'border-light-primary');
+      tabQuotes.classList.remove('text-light-on-surface-variant');
+      tabNotes.classList.remove('text-light-primary', 'border-b-2', 'border-light-primary');
+      tabNotes.classList.add('text-light-on-surface-variant');
+      panelQuotes.classList.remove('hidden');
+      panelNotes.classList.add('hidden');
+    });
+
+    // Quotes list
+    let quotes = [...(detail.quotes || [])];
+    function renderQuotes() {
+      const list = document.getElementById('quotes-list');
+      if (quotes.length === 0) {
+        list.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">No quotes saved yet.</p>`;
+        return;
+      }
+      list.innerHTML = quotes.map(q => `
+        <blockquote class="p-md rounded-md border-l-2 border-light-tertiary bg-light-surface-container-lowest flex items-start justify-between gap-md">
+          <div>
+            <p class="font-body text-body-md text-light-on-surface italic">“${escapeHtml(q.quote_text)}”</p>
+            ${q.page_number ? `<footer class="mt-xs font-mono text-mono-sm text-light-outline tabular-nums">p. ${escapeHtml(q.page_number)}</footer>` : ''}
+          </div>
+          <button type="button" data-delete-quote="${escapeHtml(q.id)}" aria-label="Remove quote" class="font-label text-label-sm text-light-outline hover:text-light-error shrink-0">Remove</button>
+        </blockquote>
+      `).join('');
+
+      list.querySelectorAll('[data-delete-quote]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const quoteId = btn.dataset.deleteQuote;
+          await ds.deleteBookQuote(book.id, quoteId);
+          quotes = quotes.filter(q => q.id !== quoteId);
+          renderQuotes();
+        });
+      });
+    }
+
+    document.getElementById('add-quote-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const textEl = document.getElementById('quote-text-input');
+      const pageEl = document.getElementById('quote-page-input');
+      const txt = textEl.value.trim();
+      if (!txt) return;
+      const savedQuote = await ds.addBookQuote(book.id, {
+        quote_text: txt,
+        page_number: pageEl.value.trim()
+      });
+      quotes.push(savedQuote);
+      textEl.value = '';
+      pageEl.value = '';
+      renderQuotes();
+    });
+    renderQuotes();
+
+    // Notes autosave
+    const notesEl = document.getElementById('book-notes');
+    const savedIndicator = document.getElementById('notes-saved-indicator');
+    notesEl.value = detail.notes || '';
+    let notesSaveTimer = null;
+
+    async function flushNotesSave() {
+      savedIndicator.textContent = 'Saving…';
+      await ds.saveBookNotes(book.id, notesEl.value);
+      savedIndicator.textContent = 'Saved in journal';
+    }
+
+    notesEl.addEventListener('input', () => {
+      savedIndicator.textContent = 'Saving…';
+      clearTimeout(notesSaveTimer);
+      notesSaveTimer = setTimeout(flushNotesSave, 250);
+    });
+    notesEl.addEventListener('blur', () => {
+      if (notesSaveTimer) {
+        clearTimeout(notesSaveTimer);
+        notesSaveTimer = null;
+        flushNotesSave();
+      }
+    });
+
+    // Recommendations revealed ONLY on click
+    const recommendBtn = document.getElementById('recommend-btn');
+    const recsPanel = document.getElementById('recommendations-panel');
+    const similarGrid = document.getElementById('similar-grid');
+    const similarEmpty = document.getElementById('similar-empty');
+
+    async function loadSimilarBooks() {
+      document.getElementById('similar-heading').textContent = `Similar to ${book.title}`;
+      const similar = await ds.getSimilarBooks(book.id);
+      if (similar.length === 0) {
+        similarGrid.innerHTML = '';
+        similarEmpty.classList.remove('hidden');
+        return;
+      }
+      similarEmpty.classList.add('hidden');
+      similarGrid.innerHTML = similar.map(rec => `
+        <div class="flex flex-col gap-sm" data-rec-card="${escapeHtml(rec.id)}">
+          <a href="${getBookDetailUrl(rec.id)}" class="block aspect-[2/3] rounded-sm overflow-hidden rec-cover-shadow bg-light-surface-container">
+            ${renderBookCoverHtml(rec)}
+          </a>
+          <a href="${getBookDetailUrl(rec.id)}" class="font-title text-title-lg text-light-on-surface leading-snug hover:text-light-primary">${escapeHtml(rec.title)}</a>
+          <p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(rec.author)}</p>
+          <div class="flex items-center justify-between gap-xs">
+            <button type="button" data-want-read="${escapeHtml(rec.id)}" class="want-read-btn font-label text-label-md text-light-primary hover:underline">
+              ${rec.in_library ? `✓ ${escapeHtml(rec.library_status || 'In Library')}` : '+ Want to Read'}
+            </button>
+            <button type="button" data-hide-rec="${escapeHtml(rec.id)}" class="not-interested-btn font-label text-label-sm text-light-outline hover:text-light-on-surface" title="Not interested">Hide</button>
+          </div>
+        </div>
+      `).join('');
+
+      similarGrid.querySelectorAll('[data-want-read]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.wantRead;
+          await ds.addBookToLibrary(targetId, 'Want to Read');
+          btn.textContent = '✓ Want to Read';
+        });
+      });
+
+      similarGrid.querySelectorAll('[data-hide-rec]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.hideRec;
+          await ds.dismissSimilarBook(book.id, targetId);
+          btn.closest('[data-rec-card]')?.remove();
+          if (!similarGrid.children.length) {
+            similarEmpty.classList.remove('hidden');
+          }
+        });
+      });
+    }
+
+    recommendBtn.addEventListener('click', async () => {
+      recsPanel.classList.remove('hidden');
+      await loadSimilarBooks();
+    });
+
+    window.__readscapeReady = true;
+  </script>
+
+
+</body></html>

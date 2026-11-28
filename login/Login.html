@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Log in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'primary-10': '#012112',
+        'primary-20': '#173626',
+        'primary-30': '#2E4D3C',
+        'primary-80': '#ACCFB8',
+        'primary-90': '#C7EBD3',
+        'primary-95': '#D5F9E1',
+        'secondary-30': '#394C2A',
+        'secondary-80': '#B7CEA2',
+        'secondary-90': '#D2EABC',
+        'tertiary-40': '#7B5815',
+        'tertiary-80': '#EFBF73',
+        'tertiary-95': '#FFEEDA',
+        'neutral-30': '#5F4028',
+        'neutral-80': '#EABE9E',
+        'neutral-90': '#FFDCC4',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-surface': '#F6ECD4',
+        'light-surface-dim': '#EADBC0',
+        'light-surface-bright': '#FDF8EC',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+        'light-on-error': '#FDF8EC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'book-hover': '200ms',
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'book-hover': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'book-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .journal-sheet-shadow {
+      box-shadow: 0 14px 36px -10px rgba(46, 37, 29, 0.16), 0 4px 12px rgba(46, 37, 29, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="relative min-h-[1024px] paper-grain overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-page afternoon golden-hour fantasy forest background -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-left md:object-center mix-blend-multiply opacity-50">
+      <!-- Sunlit parchment veil: lighter on left to showcase forest artwork, warmer/opaquer on right behind form -->
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 70% at 72% 50%, rgba(246, 236, 212, 0.85) 0%, rgba(246, 236, 212, 0.45) 55%, rgba(246, 236, 212, 0.15) 100%);"></div>
+
+      <!-- Naturally placed warm golden fairy lights among the canopy and woodland edges -->
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="fairy-glow-auth" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="1"></stop>
+            <stop offset="35%" stop-color="#F5DFAF" stop-opacity="0.78"></stop>
+            <stop offset="100%" stop-color="#D99B38" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="118" cy="140" r="13" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="118" cy="140" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="195" cy="235" r="11" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="195" cy="235" r="2.2" fill="#FFFDF2"></circle>
+        <circle cx="285" cy="180" r="9" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="285" cy="180" r="1.8" fill="#FFFDF2"></circle>
+        <circle cx="92" cy="475" r="14" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="92" cy="475" r="2.8" fill="#FFFDF2"></circle>
+        <circle cx="168" cy="635" r="12" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="168" cy="635" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="420" cy="340" r="10" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="420" cy="340" r="2" fill="#FFFDF2"></circle>
+        <circle cx="1145" cy="195" r="12" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="1145" cy="195" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="1130" cy="710" r="12" fill="url(#fairy-glow-auth)"></circle>
+        <circle cx="1130" cy="710" r="2.4" fill="#FFFDF2"></circle>
+      </svg>
+    </div>
+
+    <!-- Main 55/45 Desktop Composition (Single-column on mobile) -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-lg lg:px-2xl py-xl flex items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+
+        <!-- Left ~55%: Open sunlit forest clearing (no decorative box, lets illustration breathe) -->
+        <div class="hidden lg:block lg:col-span-7" aria-hidden="true"></div>
+
+        <!-- Right ~45%: Carefully composed authentication journal sheet -->
+        <div class="lg:col-span-5 w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg sm:p-xl journal-sheet-shadow flex flex-col gap-lg">
+
+            <!-- Brand Wordmark -->
+            <div class="flex flex-col gap-xs pb-md border-b border-light-outline-variant/60">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tracking-tight">ReadScape</h1>
+              <p id="auth-subtitle" class="font-headline text-headline-sm text-light-on-surface-variant">Log in to your library</p>
+            </div>
+
+            <!-- STATE 1: LOG IN -->
+            <form id="login-form" class="flex flex-col gap-md" novalidate onsubmit="return false;">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Email</span>
+                <input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Password</span>
+                <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <div class="flex items-center justify-end">
+                <button id="to-forgot-btn" type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs py-xs">
+                  Forgot password?
+                </button>
+              </div>
+
+              <p id="login-error" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Log in</span>
+              </button>
+
+              <!-- Subtle secondary OAuth option -->
+              <div class="relative flex items-center py-xs">
+                <div class="flex-grow border-t border-light-outline-variant/60"></div>
+                <span class="shrink mx-sm font-label text-label-sm text-light-outline">or</span>
+                <div class="flex-grow border-t border-light-outline-variant/60"></div>
+              </div>
+
+              <button id="google-login-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+              </button>
+
+              <div class="pt-sm border-t border-light-outline-variant/60 text-center">
+                <span class="font-body text-body-md text-light-on-surface-variant">New to ReadScape?</span>
+                <button id="to-signup-btn" type="button" class="ml-xs font-label text-label-lg text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">
+                  Create an account
+                </button>
+              </div>
+            </form>
+
+            <!-- STATE 2: CREATE YOUR ACCOUNT -->
+            <form id="signup-form" class="hidden flex flex-col gap-md" novalidate onsubmit="return false;">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Name</span>
+                <input id="signup-name" type="text" autocomplete="name" required placeholder="Your name" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Email</span>
+                <input id="signup-email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Password</span>
+                <input id="signup-password" type="password" autocomplete="new-password" required placeholder="Create a password" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Confirm password</span>
+                <input id="signup-confirm" type="password" autocomplete="new-password" required placeholder="Confirm your password" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <p id="signup-error" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create account</span>
+              </button>
+
+              <div class="pt-sm border-t border-light-outline-variant/60 text-center">
+                <span class="font-body text-body-md text-light-on-surface-variant">Already have an account?</span>
+                <button id="to-login-from-signup-btn" type="button" class="ml-xs font-label text-label-lg text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">
+                  Log in
+                </button>
+              </div>
+            </form>
+
+            <!-- STATE 3: FORGOT PASSWORD -->
+            <form id="forgot-form" class="hidden flex flex-col gap-md" novalidate onsubmit="return false;">
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Enter your email address and we will send you a link to reset your password.
+              </p>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Email</span>
+                <input id="forgot-email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <p id="forgot-status" class="hidden font-body text-body-sm text-light-primary"></p>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Send reset link</span>
+              </button>
+
+              <div class="pt-sm border-t border-light-outline-variant/60 text-center">
+                <button id="to-login-from-forgot-btn" type="button" class="font-label text-label-lg text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">
+                  Back to log in
+                </button>
+              </div>
+            </form>
+
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService } from '../js/dataService.js';
+
+    const ds = await getDataService();
+
+    function routeAfterAuth(profile) {
+      if (!profile || profile.onboarding_completed === false) {
+        window.location.replace('../genre-onboarding/GenreOnboarding.html');
+      } else {
+        window.location.replace('../my-library/MyLibrary.html');
+      }
+    }
+
+    const existingSession = await ds.getSession();
+    if (existingSession) {
+      routeAfterAuth(existingSession.profile);
+    }
+
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const forgotForm = document.getElementById('forgot-form');
+    const subtitleEl = document.getElementById('auth-subtitle');
+
+    function showAuthMode(mode) {
+      loginForm.classList.add('hidden');
+      signupForm.classList.add('hidden');
+      forgotForm.classList.add('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('signup-error').classList.add('hidden');
+      document.getElementById('forgot-status').classList.add('hidden');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        subtitleEl.textContent = 'Log in to your library';
+      } else if (mode === 'signup') {
+        signupForm.classList.remove('hidden');
+        subtitleEl.textContent = 'Create your account';
+      } else if (mode === 'forgot') {
+        forgotForm.classList.remove('hidden');
+        subtitleEl.textContent = 'Reset your password';
+      }
+    }
+
+    document.getElementById('to-signup-btn').addEventListener('click', () => showAuthMode('signup'));
+    document.getElementById('to-login-from-signup-btn').addEventListener('click', () => showAuthMode('login'));
+    document.getElementById('to-forgot-btn').addEventListener('click', () => showAuthMode('forgot'));
+    document.getElementById('to-login-from-forgot-btn').addEventListener('click', () => showAuthMode('login'));
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+
+      if (!email || !password) {
+        errEl.textContent = 'Please enter your email and password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const result = await ds.signIn({ email, password });
+        routeAfterAuth(result.profile);
+      } catch (err) {
+        errEl.textContent = err.message || 'Unable to log in.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const displayName = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+      const errEl = document.getElementById('signup-error');
+      errEl.classList.add('hidden');
+
+      if (!displayName || !email || !password) {
+        errEl.textContent = 'Please complete all fields to create your account.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password !== confirm) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const result = await ds.signUp({ displayName, email, password });
+        if (result.emailConfirmationRequired) {
+          showAuthMode('login');
+          const loginErr = document.getElementById('login-error');
+          loginErr.classList.remove('hidden', 'text-light-error');
+          loginErr.classList.add('text-light-primary');
+          loginErr.textContent = 'Account created. Please confirm your email address, then log in.';
+          return;
+        }
+        routeAfterAuth(result.profile);
+      } catch (err) {
+        errEl.textContent = err.message || 'Unable to create account.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('google-login-btn').addEventListener('click', async () => {
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      try {
+        await ds.signInWithGoogle();
+      } catch (err) {
+        errEl.textContent = err.message || 'Google sign-in is unavailable.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    forgotForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim();
+      const statusEl = document.getElementById('forgot-status');
+      try {
+        statusEl.textContent = await ds.sendPasswordReset(email);
+      } catch (err) {
+        statusEl.textContent = err.message || 'Please enter your email address.';
+      }
+      statusEl.classList.remove('hidden');
+    });
+
+    window.__readscapeReady = true;
+  </script>
+
+
+</body></html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — My Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'primary-10': '#012112',
+        'primary-20': '#173626',
+        'primary-30': '#2E4D3C',
+        'primary-80': '#ACCFB8',
+        'primary-90': '#C7EBD3',
+        'primary-95': '#D5F9E1',
+        'secondary-30': '#394C2A',
+        'secondary-80': '#B7CEA2',
+        'secondary-90': '#D2EABC',
+        'tertiary-40': '#7B5815',
+        'tertiary-80': '#EFBF73',
+        'tertiary-95': '#FFEEDA',
+        'neutral-30': '#5F4028',
+        'neutral-80': '#EABE9E',
+        'neutral-90': '#FFDCC4',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-surface': '#F6ECD4',
+        'light-surface-dim': '#EADBC0',
+        'light-surface-bright': '#FDF8EC',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+        'light-on-error': '#FDF8EC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'book-hover': '200ms',
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'book-hover': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'book-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .book-cover-shadow {
+      box-shadow: 0 10px 24px -6px rgba(51, 43, 35, 0.26), 0 2px 6px rgba(51, 43, 35, 0.14), inset 3px 0 6px rgba(255, 255, 255, 0.16);
+    }
+    .book-cover-card:hover .book-cover-shadow {
+      box-shadow: 0 16px 30px -8px rgba(51, 43, 35, 0.34), 0 4px 10px rgba(51, 43, 35, 0.16), inset 3px 0 6px rgba(255, 255, 255, 0.2);
+    }
+    .fairy-bulb {
+      box-shadow: 0 0 8px 2px rgba(199, 155, 83, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="relative min-h-[1024px] paper-grain overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-page afternoon golden-hour fantasy forest background -->
+    <div class="pointer-events-none absolute inset-0 z-0 hidden sm:block overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-center mix-blend-multiply opacity-35">
+      <!-- Soft sunlit parchment veil so book covers and ink text remain the clear highlight -->
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 68% 60% at 52% 48%, rgba(246, 236, 212, 0.80) 0%, rgba(246, 236, 212, 0.56) 65%, rgba(246, 236, 212, 0.42) 100%);"></div>
+      <!-- Naturally placed warm golden fairy lights across the canopy and woodland edges -->
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="fairy-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="1"></stop>
+            <stop offset="35%" stop-color="#F5DFAF" stop-opacity="0.75"></stop>
+            <stop offset="100%" stop-color="#D99B38" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <!-- Left ancient tree & roots -->
+        <circle cx="110" cy="145" r="12" fill="url(#fairy-glow)"></circle>
+        <circle cx="110" cy="145" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="188" cy="240" r="10" fill="url(#fairy-glow)"></circle>
+        <circle cx="188" cy="240" r="2" fill="#FFFDF2"></circle>
+        <circle cx="82" cy="480" r="13" fill="url(#fairy-glow)"></circle>
+        <circle cx="82" cy="480" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="148" cy="645" r="11" fill="url(#fairy-glow)"></circle>
+        <circle cx="148" cy="645" r="2.2" fill="#FFFDF2"></circle>
+        <!-- Misty center canopy -->
+        <circle cx="480" cy="120" r="10" fill="url(#fairy-glow)"></circle>
+        <circle cx="480" cy="120" r="2" fill="#FFFDF2"></circle>
+        <circle cx="760" cy="155" r="9" fill="url(#fairy-glow)"></circle>
+        <circle cx="760" cy="155" r="1.8" fill="#FFFDF2"></circle>
+        <!-- Right woodland canopy & undergrowth -->
+        <circle cx="1065" cy="185" r="12" fill="url(#fairy-glow)"></circle>
+        <circle cx="1065" cy="185" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="1175" cy="295" r="10" fill="url(#fairy-glow)"></circle>
+        <circle cx="1175" cy="295" r="2" fill="#FFFDF2"></circle>
+        <circle cx="1140" cy="690" r="13" fill="url(#fairy-glow)"></circle>
+        <circle cx="1140" cy="690" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="960" cy="795" r="11" fill="url(#fairy-glow)"></circle>
+        <circle cx="960" cy="795" r="2.2" fill="#FFFDF2"></circle>
+      </svg>
+    </div>
+
+    <!-- App Shell Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl">
+          <a href="MyLibrary.html" class="flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
+            <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
+          </a>
+          <nav aria-label="Primary">
+            <a href="MyLibrary.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm sm:gap-md w-full sm:w-auto justify-end flex-wrap sm:flex-nowrap">
+          <label class="relative flex items-center flex-1 sm:w-64 min-w-0" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search">
+            <span class="sr-only">Search books by title, author, or tag</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[18px] text-light-outline pointer-events-none">search</span>
+            <input id="library-search" type="search" placeholder="Search title, author, tags..." class="w-full min-h-[44px] pl-2xl pr-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <a href="../add-book/AddBook.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-deep-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Book</span>
+          </a>
+
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shrink-0">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Library Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-lg lg:px-2xl py-xl pb-24">
+      <div class="flex flex-col gap-lg">
+
+        <!-- Simple Library Heading + Count -->
+        <div class="flex items-center justify-between gap-md">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">My Library</h1>
+          <span id="book-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">0 books</span>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant/60">
+          <div class="flex flex-wrap items-center gap-xs sm:gap-sm" role="tablist" aria-label="Filter library by reading status">
+            <button type="button" data-filter="all" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change" aria-selected="true">All</button>
+            <button type="button" data-filter="Want to Read" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change" aria-selected="false">Want to Read</button>
+            <button type="button" data-filter="Reading" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change" aria-selected="false">Reading</button>
+            <button type="button" data-filter="Finished" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change" aria-selected="false">Finished</button>
+            <button type="button" data-filter="Abandoned" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change" aria-selected="false">Abandoned</button>
+            <button type="button" data-filter="Favourites" class="filter-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change inline-flex items-center gap-xs" aria-selected="false">
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              <span>Favourites</span>
+            </button>
+          </div>
+
+          <!-- Tags Multi-select Dropdown -->
+          <div class="relative" id="tag-filter-wrapper">
+            <button id="tag-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>Tags</span>
+              <span id="selected-tags-badge" class="hidden font-mono text-mono-sm text-light-primary tabular-nums">(0)</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="tag-dropdown-menu" class="hidden absolute right-0 mt-xs w-64 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-sm shadow-lg z-30" role="menu">
+              <div id="tag-options-list" class="max-h-60 overflow-y-auto flex flex-col gap-xs">
+                <!-- Populated by JS -->
+              </div>
+              <div class="mt-sm pt-sm border-t border-light-outline-variant/70 flex items-center gap-xs">
+                <input id="new-tag-input" type="text" placeholder="New tag..." class="w-full min-h-[36px] px-sm py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-outline">
+                <button id="create-tag-btn" type="button" class="shrink-0 min-h-[36px] px-sm py-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">+ Create</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Cover Grid: Cover itself is the card, 5-6 columns desktop, 3-4 tablet, 2-3 mobile -->
+        <section aria-label="Bookshelf">
+          <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-lg gap-y-xl items-start">
+            <!-- Book items rendered by JS -->
+          </div>
+          <p id="empty-state" class="hidden py-2xl text-center font-body text-body-lg text-light-on-surface-variant">
+            No books match your current filter.
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService, getBookDetailUrl } from '../js/dataService.js';
+    import { renderBookCoverHtml, escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    let activeFilter = 'all';
+    let selectedTags = new Set();
+    let searchQuery = '';
+
+    let [libraryBooks, allTags] = await Promise.all([
+      ds.listLibraryBooks(),
+      ds.listAllTags()
+    ]);
+
+    function renderTagOptions() {
+      const list = document.getElementById('tag-options-list');
+      list.innerHTML = allTags.map(tag => {
+        const checked = selectedTags.has(tag) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-sm px-sm py-xs rounded hover:bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" value="${escapeHtml(tag)}" ${checked} class="tag-checkbox rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">${escapeHtml(tag)}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.tag-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          if (e.target.checked) selectedTags.add(e.target.value);
+          else selectedTags.delete(e.target.value);
+          const badge = document.getElementById('selected-tags-badge');
+          if (selectedTags.size > 0) {
+            badge.textContent = `(${selectedTags.size})`;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+          renderBooks();
+        });
+      });
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById('library-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('book-count');
+
+      const filtered = libraryBooks.filter(book => {
+        if (activeFilter === 'Favourites' && !book.is_favourite) return false;
+        if (activeFilter !== 'all' && activeFilter !== 'Favourites' && book.status !== activeFilter) return false;
+        if (selectedTags.size > 0 && !book.tags.some(t => selectedTags.has(t))) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const match = book.title.toLowerCase().includes(q) ||
+                        book.author.toLowerCase().includes(q) ||
+                        book.tags.some(t => t.toLowerCase().includes(q));
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'book' : 'books'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (libraryBooks.length === 0) {
+          empty.innerHTML = `Your library is empty. <a href="../recommendations/RecommendedForYou.html" class="text-light-primary underline">View genre recommendations</a> or <a href="../add-book/AddBook.html" class="text-light-primary underline">Add Book</a>.`;
+        } else {
+          empty.textContent = 'No books match your current filter.';
+        }
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(book => `
+        <a
+          href="${getBookDetailUrl(book.id)}"
+          class="book-cover-card group flex flex-col gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
+        >
+          <div class="relative aspect-[2/3] w-full overflow-hidden rounded-sm book-cover-shadow transition-transform duration-book-hover ease-book-hover group-hover:-translate-y-1.5 bg-light-surface-container">
+            ${renderBookCoverHtml(book)}
+          </div>
+          <div class="flex flex-col gap-xs pt-xs">
+            <span class="font-title text-title-lg text-light-on-surface leading-snug text-pretty group-hover:text-light-primary transition-colors duration-state-change">${escapeHtml(book.title)}</span>
+            <p class="font-body text-body-sm text-light-on-surface">${escapeHtml(book.author)}</p>
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(book.status)}</span>
+              ${book.is_favourite ? '<span class="material-symbols-outlined text-[14px] text-light-tertiary" style="font-variation-settings: \'FILL\' 1;" aria-label="Favourite">favorite</span>' : ''}
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const isActive = b === btn;
+          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            b.classList.add('bg-light-primary', 'text-light-on-primary');
+            b.classList.remove('text-light-on-surface-variant', 'hover:bg-light-surface-container');
+          } else {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant', 'hover:bg-light-surface-container');
+          }
+        });
+        renderBooks();
+      });
+    });
+
+    document.getElementById('library-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderBooks();
+    });
+
+    const tagBtn = document.getElementById('tag-dropdown-btn');
+    const tagMenu = document.getElementById('tag-dropdown-menu');
+    tagBtn.addEventListener('click', () => {
+      const isHidden = tagMenu.classList.toggle('hidden');
+      tagBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('tag-filter-wrapper').contains(e.target)) {
+        tagMenu.classList.add('hidden');
+        tagBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('create-tag-btn').addEventListener('click', async () => {
+      const input = document.getElementById('new-tag-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const created = await ds.createUserTag(val);
+      if (created) {
+        allTags = await ds.listAllTags();
+        selectedTags.add(created);
+        const badge = document.getElementById('selected-tags-badge');
+        badge.textContent = `(${selectedTags.size})`;
+        badge.classList.remove('hidden');
+        input.value = '';
+        renderTagOptions();
+        renderBooks();
+      }
+    });
+
+    renderTagOptions();
+    renderBooks();
+  </script>
+
+
+</body></html>

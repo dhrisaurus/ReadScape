@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadScape — Add Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment': '#F6ECD4',
+        'warm-ivory': '#FDF8EC',
+        'forest-green': '#23422E',
+        'deep-forest': '#182C1F',
+        'moss': '#687D52',
+        'ink-brown': '#2E251D',
+        'warm-timber': '#6E4E34',
+        'antique-gold': '#D99B38',
+        'golden-hour-glow': '#F5DFAF',
+        'primary-10': '#012112',
+        'primary-20': '#173626',
+        'primary-30': '#2E4D3C',
+        'primary-80': '#ACCFB8',
+        'primary-90': '#C7EBD3',
+        'primary-95': '#D5F9E1',
+        'secondary-30': '#394C2A',
+        'secondary-80': '#B7CEA2',
+        'secondary-90': '#D2EABC',
+        'tertiary-40': '#7B5815',
+        'tertiary-80': '#EFBF73',
+        'tertiary-95': '#FFEEDA',
+        'neutral-30': '#5F4028',
+        'neutral-80': '#EABE9E',
+        'neutral-90': '#FFDCC4',
+        'light-primary': '#23422E',
+        'light-on-primary': '#FDF8EC',
+        'light-primary-container': '#D5F9E1',
+        'light-on-primary-container': '#182C1F',
+        'light-secondary': '#687D52',
+        'light-on-secondary': '#FFFFFE',
+        'light-secondary-container': '#E1F8CA',
+        'light-on-secondary-container': '#233516',
+        'light-tertiary': '#7B5815',
+        'light-on-tertiary': '#FDF8EC',
+        'light-tertiary-container': '#FFEEDA',
+        'light-on-tertiary-container': '#432C00',
+        'light-surface': '#F6ECD4',
+        'light-surface-dim': '#EADBC0',
+        'light-surface-bright': '#FDF8EC',
+        'light-surface-container-lowest': '#FDF8EC',
+        'light-surface-container-low': '#F8F0DC',
+        'light-surface-container': '#F0E3C6',
+        'light-surface-container-high': '#E7D7B5',
+        'light-on-surface': '#2E251D',
+        'light-on-surface-variant': '#5F4028',
+        'light-outline': '#6E4E34',
+        'light-outline-variant': '#CBB894',
+        'light-error': '#93000A',
+        'light-on-error': '#FDF8EC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Cormorant"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'book-hover': '200ms',
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'book-hover': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'book-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(113, 80, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .book-cover-shadow {
+      box-shadow: 0 8px 20px -5px rgba(51, 43, 35, 0.25), 0 2px 5px rgba(51, 43, 35, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] paper-grain overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-page afternoon golden-hour fantasy forest background -->
+    <div class="pointer-events-none fixed inset-0 z-0 hidden sm:block" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_5Ox9_dlPyPvitoUuPLWx7uDRsw_Du-b4AFyAFTt_oXoNoNlD6Ah1xhKVFD5A9u1cgrUMuxaIgia7iO1dnoNc_njffrdChVWUVC2XHAUxtc-W5gq9__-y1QFrCqKTG1YooRRYySdS_ZOQgbcmn3_qjJDQ5AtmM7De-e_Oryv7jxfcRJcurXAjvJyl1b8MPtQ4QCAIg7lE0XGxz_vSF8DTLT1kW6bSSeSI15UmNNXFDXaxWdW75wAC8yuZKpLQ3hw" alt class="w-full h-full object-cover object-center mix-blend-multiply opacity-45">
+      <div class="absolute inset-0" style="background: radial-gradient(ellipse 68% 60% at 52% 48%, rgba(246, 236, 212, 0.72) 0%, rgba(246, 236, 212, 0.35) 65%, rgba(246, 236, 212, 0.12) 100%);"></div>
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="fairy-glow-add" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="1"></stop>
+            <stop offset="35%" stop-color="#F5DFAF" stop-opacity="0.75"></stop>
+            <stop offset="100%" stop-color="#D99B38" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="145" r="12" fill="url(#fairy-glow-add)"></circle>
+        <circle cx="110" cy="145" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="82" cy="480" r="13" fill="url(#fairy-glow-add)"></circle>
+        <circle cx="82" cy="480" r="2.6" fill="#FFFDF2"></circle>
+        <circle cx="1065" cy="185" r="12" fill="url(#fairy-glow-add)"></circle>
+        <circle cx="1065" cy="185" r="2.4" fill="#FFFDF2"></circle>
+        <circle cx="1140" cy="690" r="13" fill="url(#fairy-glow-add)"></circle>
+        <circle cx="1140" cy="690" r="2.6" fill="#FFFDF2"></circle>
+      </svg>
+    </div>
+
+    <!-- App Shell Header -->
+    <header class="relative z-20 border-b border-light-outline-variant/70 bg-light-surface/90">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-xl">
+          <a href="../my-library/MyLibrary.html" class="flex items-center gap-sm">
+            <span class="font-display text-headline-md md:text-headline-lg text-deep-forest tracking-tight" data-design-text-token="headline-lg">ReadScape</span>
+          </a>
+          <nav aria-label="Primary">
+            <a href="../my-library/MyLibrary.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary pb-xs" data-design-text-token="label-lg">My Library</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm sm:gap-md">
+          <a href="../my-library/MyLibrary.html" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Library</span>
+          </a>
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Focused Add Book Search Experience -->
+    <main class="relative z-10 max-w-4xl mx-auto px-lg lg:px-2xl py-xl pb-24">
+      <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-lg md:p-xl shadow-sm flex flex-col gap-xl">
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Add Book</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Search by title, author, or ISBN. Cover art and publication details are retrieved automatically.</p>
+        </div>
+
+        <!-- Search Input -->
+        <label class="relative flex items-center" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search">
+          <span class="sr-only">Search by title, author, or ISBN</span>
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-[20px] text-light-outline pointer-events-none">search</span>
+          <input id="add-book-search" type="search" value="" placeholder="Search by title, author, or ISBN..." class="w-full min-h-[48px] pl-2xl pr-md py-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Search Results -->
+        <div class="flex flex-col gap-md">
+          <h2 id="results-heading" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Catalogue</h2>
+
+          <div id="search-results" class="flex flex-col divide-y divide-light-outline-variant/60"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { getDataService, getBookDetailUrl } from '../js/dataService.js';
+    import { renderBookCoverHtml, escapeHtml } from '../js/coverFallback.js';
+
+    const ds = await getDataService();
+    const session = await ds.requireAuth({ requireOnboardingComplete: true });
+    if (!session) throw new Error('Redirecting');
+
+    document.getElementById('sign-out-btn').addEventListener('click', async () => {
+      await ds.signOut();
+      window.location.replace('../login/Login.html');
+    });
+
+    const searchInput = document.getElementById('add-book-search');
+    const resultsEl = document.getElementById('search-results');
+    const headingEl = document.getElementById('results-heading');
+
+    async function renderResults(query) {
+      const books = await ds.searchCatalogue(query);
+      headingEl.textContent = query.trim()
+        ? `Results (${books.length})`
+        : `ReadScape Catalogue (${books.length})`;
+
+      if (books.length === 0) {
+        resultsEl.innerHTML = `
+          <p class="py-lg font-body text-body-md text-light-on-surface-variant">
+            No matching books found in the ReadScape catalogue.
+          </p>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = books.map(book => `
+        <div class="py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <a href="${getBookDetailUrl(book.id)}" class="w-16 aspect-[2/3] rounded-xs overflow-hidden book-cover-shadow shrink-0 bg-light-surface-container block">
+              ${renderBookCoverHtml(book)}
+            </a>
+            <div class="flex flex-col gap-xs">
+              <a href="${getBookDetailUrl(book.id)}" class="font-title text-title-lg text-light-on-surface hover:text-light-primary">${escapeHtml(book.title)}</a>
+              <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(book.author)}${book.publication_year ? ` · <span class="font-mono text-mono-sm tabular-nums">${escapeHtml(book.publication_year)}</span>` : ''}</p>
+              <p class="font-body text-body-sm text-light-outline max-w-prose">${escapeHtml(book.genre_name)}${book.description ? ` · ${escapeHtml(book.description)}` : ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <select aria-label="Reading status for ${escapeHtml(book.title)}" data-status-for="${escapeHtml(book.id)}" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-sm py-xs font-body text-body-sm text-light-on-surface">
+              <option value="Want to Read" ${(!book.library_status || book.library_status === 'Want to Read') ? 'selected' : ''}>Want to Read</option>
+              <option value="Reading" ${book.library_status === 'Reading' ? 'selected' : ''}>Reading</option>
+              <option value="Finished" ${book.library_status === 'Finished' ? 'selected' : ''}>Finished</option>
+              <option value="Abandoned" ${book.library_status === 'Abandoned' ? 'selected' : ''}>Abandoned</option>
+            </select>
+            <button
+              type="button"
+              data-add-id="${escapeHtml(book.id)}"
+              class="add-result-btn min-h-[44px] px-md py-xs rounded font-label text-label-lg ${
+                book.in_library
+                  ? 'bg-light-secondary-container text-light-on-secondary-container'
+                  : 'bg-light-primary text-light-on-primary hover:bg-deep-forest'
+              }"
+            >${book.in_library ? 'Added ✓' : 'Add'}</button>
+          </div>
+        </div>
+      `).join('');
+
+      resultsEl.querySelectorAll('.add-result-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const bookId = btn.dataset.addId;
+          const select = resultsEl.querySelector(`[data-status-for="${CSS.escape(bookId)}"]`);
+          const status = select ? select.value : 'Want to Read';
+          btn.disabled = true;
+          try {
+            await ds.addBookToLibrary(bookId, status);
+            btn.textContent = 'Added ✓';
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'hover:bg-deep-forest');
+            btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    let searchTimer = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        renderResults(searchInput.value);
+      }, 120);
+    });
+
+    await renderResults('');
+  </script>
+
+
+</body></html>
