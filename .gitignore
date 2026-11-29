@@ -8,3 +8,5 @@ dist/
 Thumbs.db
 __pycache__/
 *.pyc
+*.log
+.pytest_cache/
