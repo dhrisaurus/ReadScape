@@ -1,5 +1,10 @@
-// Loads optional gitignored js/config.local.js when present.
-// When unconfigured, ReadScape uses the localStorage prototype adapter automatically.
+// Connects ReadScape to Supabase by default using public project credentials (protected by RLS).
+// Optional gitignored js/config.local.js can override these settings locally.
+
+const DEFAULT_SUPABASE_CONFIG = {
+  SUPABASE_URL: 'https://gaxdikmrgbgycefjipgd.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_GgzX1LMM5GnyavwqkPPi9A_ffzelsWk'
+};
 
 async function loadLocalConfigFile() {
   if (window.READSCAPE_CONFIG?.SUPABASE_URL && window.READSCAPE_CONFIG?.SUPABASE_ANON_KEY) {
@@ -15,9 +20,9 @@ async function loadLocalConfigFile() {
       fn();
     }
   } catch {
-    // No local config file — expected before Supabase is connected.
+    // No local config file — expected in production; defaults below are used.
   }
-  return window.READSCAPE_CONFIG || null;
+  return window.READSCAPE_CONFIG || DEFAULT_SUPABASE_CONFIG;
 }
 
 function isPlaceholder(val) {
@@ -25,8 +30,16 @@ function isPlaceholder(val) {
 }
 
 export async function getSupabaseConfig() {
+  try {
+    if (globalThis.localStorage?.getItem('readscape_force_local') === '1') {
+      return null;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
   const cfg = await loadLocalConfigFile();
-  if (!cfg || isPlaceholder(cfg.SUPABASE_URL) || isPlaceholder(cfg.SUPABASE_ANON_KEY)) {
+  if (!cfg || cfg.FORCE_LOCAL || isPlaceholder(cfg.SUPABASE_URL) || isPlaceholder(cfg.SUPABASE_ANON_KEY)) {
     return null;
   }
   return {
