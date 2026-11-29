@@ -33,7 +33,7 @@ A tactile, cover-first personal digital library, reading journal, and social boo
 ReadScape/
 ├── index.html                        # Auth & onboarding entry router
 ├── assets/                           # Self-hosted forest backdrop & favicon
-├── login/Login.html                  # Sign up, log in, Google OAuth, password reset
+├── login/Login.html                  # Sign up, log in & password reset
 ├── genre-onboarding/                 # First-time genre selection (min 3 genres)
 ├── recommendations/                  # Genre & combo-based initial recommendations
 ├── my-library/                       # Personal bookshelf & filterable shelves

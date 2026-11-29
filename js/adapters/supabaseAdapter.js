@@ -197,15 +197,6 @@ export function createSupabaseAdapter({ url, anonKey }) {
       };
     },
 
-    async signInWithGoogle() {
-      const redirectTo = new URL('../index.html', window.location.href).href;
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo }
-      });
-      if (error) throw new Error(error.message);
-    },
-
     async sendPasswordReset(email) {
       const cleanEmail = email.trim().toLowerCase();
       if (!cleanEmail) throw new Error('Please enter your email address.');

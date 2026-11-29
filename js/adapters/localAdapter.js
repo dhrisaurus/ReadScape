@@ -266,10 +266,6 @@ export function createLocalAdapter() {
       };
     },
 
-    async signInWithGoogle() {
-      throw new Error('Google sign-in requires Supabase configuration. Use email and password in local mode, or connect Supabase.');
-    },
-
     async sendPasswordReset(email) {
       const normalizedEmail = email.trim().toLowerCase();
       if (!normalizedEmail) {

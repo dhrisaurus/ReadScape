@@ -216,17 +216,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">Log in</span>
               </button>
 
-              <!-- Subtle secondary OAuth option -->
-              <div class="relative flex items-center py-xs">
-                <div class="flex-grow border-t border-light-outline-variant/60"></div>
-                <span class="shrink mx-sm font-label text-label-sm text-light-outline">or</span>
-                <div class="flex-grow border-t border-light-outline-variant/60"></div>
-              </div>
-
-              <button id="google-login-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
-              </button>
-
               <div class="pt-sm border-t border-light-outline-variant/60 text-center">
                 <span class="font-body text-body-md text-light-on-surface-variant">New to ReadScape?</span>
                 <button id="to-signup-btn" type="button" class="ml-xs font-label text-label-lg text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-xs">
@@ -405,17 +394,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         routeAfterAuth(result.profile);
       } catch (err) {
         errEl.textContent = err.message || 'Unable to create account.';
-        errEl.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('google-login-btn').addEventListener('click', async () => {
-      const errEl = document.getElementById('login-error');
-      errEl.classList.add('hidden');
-      try {
-        await ds.signInWithGoogle();
-      } catch (err) {
-        errEl.textContent = err.message || 'Google sign-in is unavailable.';
         errEl.classList.remove('hidden');
       }
     });
