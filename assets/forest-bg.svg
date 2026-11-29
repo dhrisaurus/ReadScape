@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAD8B0" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#F6ECD4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#DEC69B" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="62%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#E7C88B" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#F6ECD4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="900" fill="url(#skyWash)"/>
+  <circle cx="790" cy="198" r="420" fill="url(#sunGlow)"/>
+  <!-- Distant woodland ridge -->
+  <path d="M0 710 Q180 650 360 690 T740 675 T1120 700 L1280 680 L1280 900 L0 900 Z" fill="#C9BC9C" fill-opacity="0.32"/>
+  <path d="M0 760 Q220 715 470 748 T920 735 T1280 755 L1280 900 L0 900 Z" fill="#8C9C7E" fill-opacity="0.22"/>
+  <!-- Left botanical canopy & slender trunks -->
+  <g fill="#25432F" fill-opacity="0.18">
+    <path d="M44 900 L56 360 C58 290 25 230 15 170 L32 170 C50 230 72 285 78 355 L92 900 Z"/>
+    <path d="M138 900 L146 430 C148 360 120 300 105 245 L122 245 C140 300 162 355 166 425 L178 900 Z"/>
+    <ellipse cx="75" cy="160" rx="145" ry="95"/>
+    <ellipse cx="185" cy="215" rx="125" ry="82"/>
+    <ellipse cx="40" cy="295" rx="115" ry="78"/>
+  </g>
+  <!-- Right botanical canopy & ferns -->
+  <g fill="#182C1F" fill-opacity="0.16">
+    <path d="M1160 900 L1172 340 C1176 265 1210 205 1235 140 L1252 140 C1230 205 1196 270 1194 345 L1204 900 Z"/>
+    <path d="M1070 900 L1082 470 C1084 410 1052 355 1030 300 L1046 300 C1070 355 1098 405 1102 470 L1112 900 Z"/>
+    <ellipse cx="1195" cy="155" rx="155" ry="102"/>
+    <ellipse cx="1095" cy="235" rx="125" ry="80"/>
+    <ellipse cx="1235" cy="310" rx="115" ry="84"/>
+  </g>
+  <!-- Soft foreground moss & fern silhouettes -->
+  <g fill="#4F684A" fill-opacity="0.2">
+    <path d="M0 900 C65 825 145 815 215 845 C265 866 320 845 385 900 Z"/>
+    <path d="M910 900 C975 840 1045 845 1105 825 C1175 802 1230 825 1280 865 L1280 900 Z"/>
+  </g>
+</svg>

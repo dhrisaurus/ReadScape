@@ -182,7 +182,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'literary-fiction',
     tags: ['Fantasy', 'Fiction', 'Mystery'],
     description: 'An endless house of statues and tides holds a solitary keeper who records its mysteries in his journals.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrCVE3Y5fxDFfBkUlDchGV8pFV1gnYl1A9jQGSXJjneWJ025ef8xBo2aDlrUd5b0ZxEGVstfBY2EjWecUOcnkYnI-0-7cjR-N24W0Sa7_93dYkdIDCknVkSsw7eyErCKBoIepEVwftbb5mhvgBDzW-3EiD2Fe56opVAZ-ax2OVymA9SVe-nnpBMiaynMQd-I1ydaftRHmY9hbAfNjuUoHmyW7-c_n03JH9qkAoEL4hk1C3ftOucqGCtM',
+    cover_url: 'https://covers.openlibrary.org/b/id/10226290-L.jpg',
     published: true
   },
   {
@@ -194,7 +194,7 @@ export const CATALOGUE_BOOKS = [
     genre_id: 'fantasy',
     tags: ['Fantasy', 'High Fantasy', 'Adventure', 'Fiction'],
     description: 'The tale of Kvothe—musician, arcanist, and legend—recounted in his own words at the Waystone Inn.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDsxuLaMcUzYs-o_zS8zsw5UUfBsoOwj_gXSqtXcDm4JdRcM42HG4oBXqO3DCkHl410oLzQuk2jc3WHAuwjSPucN-EptFzTLqK6WbdqsLJSpZx-Mfxl7i1rMLfihU27g9VGkX5PwoV_69Icc7KwyUJiohiPg-nkuvhnJ82voESAa51YBk6H29hEDtDR_UrDYbpDaMI1lHoPxk4hU-8DPGIdQXdBy8tjx1nL3UEfKzI5dyxJfgT4Nj-oy9eR4h6_7Pg',
+    cover_url: 'https://covers.openlibrary.org/b/id/11480483-L.jpg',
     published: true
   },
   {
@@ -207,7 +207,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'historical-fiction',
     tags: ['Fantasy', 'Mythology', 'Fiction'],
     description: 'Banished to the island of Aiaia, the goddess Circe hones her witchcraft and crosses paths with Odysseus.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDtv0yESdHukr6W_3iG6wLyzGczmk7OqpG9yXRgNL1N1GQhSrM970LyWndXPmZRfMvMPGC4pcJoAcWzmcTegUGL0DxcGZi88PUrXze999ShkhcXGQWvb5jHT2DOXwOxE2RMjWakcX-fgI3iHnxiZLf6K0n7UDRTihQwJwc6H1vcjIgFCnMBCsC-8VHgi1EAbCHAQNuzLNxlyL5escCnsB2idr-5-MAoV43mF_T-L5uVtsUt15Z0',
+    cover_url: 'https://covers.openlibrary.org/b/id/8739376-L.jpg',
     published: true
   },
   {
@@ -219,7 +219,7 @@ export const CATALOGUE_BOOKS = [
     genre_id: 'fantasy',
     tags: ['Fantasy', 'Classic', 'Quest', 'High Fantasy'],
     description: 'Young Ged travels to the Isle of Roke to learn the true names of all things and face a shadow of his own making.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrCsSVJ56MULcBr4Vz7NtVSBGwzMerNW7ECFRJtfAgU_ZAPWOao1nngWGT33rBRV7nUKsdN77RRGkeEIXUqY-hGWZrlW5LviH21llJDC-IMDajvMidXXc0lIqgD5Pu0UXIGcO5uUilyg_miIlKaw-QOAXsvG5mk0V5SykzkKkA-aPJeUpi1oUxgY57xT4veW7StvEtz-AWvDNm9hfSKwlzaZJ2CoLop7cqBopLCi5mG44lrpLMvgJLVA7w',
+    cover_url: 'https://covers.openlibrary.org/b/id/13617691-L.jpg',
     published: true
   },
   {
@@ -361,7 +361,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'philosophy',
     tags: ['Fiction', 'Philosophy', 'Classic'],
     description: 'A lone human emissary is sent to Winter, an icy alien world whose inhabitants have no fixed gender.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDe94nRqWgZoobF4CQYdyX1JAYYtltDnfHKnpRjmOoOefIb2__r_mhhPCBbPThJXHHilyDq5AhDu72GQszdHttdIFW8AzGWix_oSRvrFuYqepGIKaziPKm_s-68GRaiD1yh0V1AZwK2nmHL1zKUAeHXtNBchxVPsjh0uUtBWrD9NZp2RjlUxPV0_JCBpaGUWhfNNUUG5rVQiaobmWbJlJXa0XiZ2Ytw5otyZMVaQCUtISRCxw4XDB3_Lw',
+    cover_url: 'https://covers.openlibrary.org/b/id/10618463-L.jpg',
     published: true
   },
   {
@@ -593,7 +593,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'science',
     tags: ['Fiction', 'Science', 'Nature'],
     description: 'Nine strangers are drawn together by the hidden, centuries-long lives of ancient trees.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrCfqgHktqdx5YsvpnvIGkg7o0UdagXRDtsNTBe3Vo31VWCl4eKO0PDKKzllKADlkk11K4giJkJXXvMqUEVN-NseuvY2OZ70EOXejWibodfC-jb6s9b_I2Wwt0UAE92xCcGEtnvD2V286_o5zk0ayOW74hZ3FJupKSM53V6kbdOOIDCp3B8DHwaLdoPfUZX9IGVSkk74UW42j0-5C25pmfjFMdNgmhtcYc4aivtDD412yE5RW6k2e0eesXE',
+    cover_url: 'https://covers.openlibrary.org/b/id/8758252-L.jpg',
     published: true
   },
   {
@@ -658,7 +658,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'science',
     tags: ['History', 'Science', 'Philosophy'],
     description: 'An exploration of how Homo sapiens came to dominate the Earth through shared myths, agriculture, and science.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDpjyNOaT-Z3lSd9ma37lbXvh55H384zEP-L0paafxeOtzIwYU4vbsto1nGDmavP9e9GOtdWVWsZ9Vqey5C_WkkXl1uqXL_tUZbS_q0Lo5j6_Unh4wS2LGbhZ-OJfpwyehtG-gUhPmEyiZ481Q4yuCJufV-rCUW0_V8kJNwzZDidJgvPoQF7t1QjTuoOe2WP7EMjWN9EfNEDwqUrMcNFeCgDhHQEH_5NOIZuOjHmTcp2MyToi_GH_UJ',
+    cover_url: 'https://covers.openlibrary.org/b/id/8634250-L.jpg',
     published: true
   },
   {
@@ -710,7 +710,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'science',
     tags: ['Memoir', 'Science', 'Philosophy', 'Biography', 'Nature'],
     description: 'A botanist and Indigenous scholar weaves ecological science with traditional teachings of reciprocity with the land.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrANLa_ZaOsTFKmo9ezTGZQF8DN1SKfVUGHc5dOTvXjxX7smbbhX53vROn_VgrxPjrcYYt1Nx1igY7gL1e4lC_1xNeKdKY0z_kYr5Fp8dovZ_PGmtAs0Cw9rnAc0vMPWgz9ZecQvshe1aebPO2zFGMPD6aBMRsUDTauHS9IJMH5WlaQg4NNd_4IZ0asSqIr5BUJ5sPE3ryTJFwTo1mWHMAwNJ2dO0JiR-fZmu-aJhXp5TXN93Pd0IeAEqcFaMSolOhau1YU6',
+    cover_url: 'https://covers.openlibrary.org/b/id/7281575-L.jpg',
     published: true
   },
   {
@@ -964,7 +964,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'philosophy',
     tags: ['Astrophysics', 'Science', 'Philosophy', 'History'],
     description: 'Carl Sagan traces fifteen billion years of cosmic evolution and humanity’s search for understanding.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrBzXevpb2tE1_GbDcFPs9YJcqPLj5bR3r_qpO0J_l-Q7JdWazU4ntfFgsQf7UaGqFi-8u9dIWvXtXYxsWotFML1qRGXsNG4XvsxRLdCiAIFjdDYeHoDuKHnLSlsJuXnmOQPVl4AvUbN_0UWUm6n2VMpYsD3-xQr-zkNimdRSS13nqeUotkB1RYSmpNUs8COrlu93lgs_Ra-MXeM6kAAw7_XX-CWx_4YHTwVIoo8oextyinSPw50hA',
+    cover_url: 'https://covers.openlibrary.org/b/id/8283901-L.jpg',
     published: true
   },
   {
@@ -1016,7 +1016,7 @@ export const CATALOGUE_BOOKS = [
     secondary_genre_id: 'history',
     tags: ['Stoicism', 'Philosophy', 'History', 'Classic'],
     description: 'Private journals of the Roman emperor reflecting on Stoic duty, stillness, and character.',
-    cover_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDiausGw64GkOEH0nn-90VU3F17Ya29rAIG0qCuOMx2gZzgsTRT55U1yAZj3SI-8HrwzYRsosLkc5Wny4Dtym3WFpL1mUcO7SQAIA1RdcdeTiS5yLivNJ9YaN8PaHVDw6MsER-9eRW5ZWZRQj0RWeLPbIpMMEC1fBwffTYSxDULluYfCVYKAEjaX8I-N4ox0YOIcEns1-hd0HWl0etVgCdEm0rf_FPoPYxHSTaw6uYbl5tTMU7DIe4zx6vEtA',
+    cover_url: 'https://covers.openlibrary.org/b/id/13202688-L.jpg',
     published: true
   },
   {

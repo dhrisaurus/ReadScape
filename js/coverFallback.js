@@ -30,6 +30,7 @@ export function renderBookCoverHtml(book, { imgClass = 'w-full h-full object-cov
       alt="Cover of ${title}${author ? ` by ${author}` : ''}"
       class="${imgClass}"
       loading="${loading}"
+      onload="if (this.naturalWidth <= 2 && this.naturalHeight <= 2) { this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) fb.classList.remove('hidden'); }"
       onerror="this.classList.add('hidden'); const fb = this.nextElementSibling; if (fb) fb.classList.remove('hidden');"
     >
     ${fallbackHtml}

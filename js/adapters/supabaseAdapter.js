@@ -94,10 +94,17 @@ export function createSupabaseAdapter({ url, anonKey }) {
       user.user_metadata?.display_name ||
       user.user_metadata?.full_name ||
       (user.email ? user.email.split('@')[0] : 'Reader');
+    const fallbackCode = `RS-${crypto.randomUUID().replace(/-/g, '').slice(0, 6).toUpperCase()}`;
 
     const { data: created, error: insertError } = await supabase
       .from('profiles')
-      .insert({ id: user.id, display_name: fallbackName, email: user.email?.toLowerCase(), onboarding_completed: false })
+      .insert({
+        id: user.id,
+        display_name: fallbackName,
+        email: user.email?.toLowerCase(),
+        reader_code: fallbackCode,
+        onboarding_completed: false
+      })
       .select('id, display_name, email, reader_code, onboarding_completed, created_at')
       .single();
 

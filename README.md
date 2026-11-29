@@ -20,14 +20,11 @@ Without Supabase configured, ReadScape automatically uses its `localStorage` ada
 
 ReadScape includes a complete PostgreSQL schema, Row Level Security (RLS) policies, and master catalogue seed data under `supabase/migrations/`.
 
-### 1. Create a Supabase Project
-1. Sign up or log in at [https://supabase.com](https://supabase.com) and create a new project.
+### 1. Create a Supabase Project (Free Tier)
+1. Sign up or log in at [https://supabase.com](https://supabase.com) and create a new free project.
 2. Open **SQL Editor** in your Supabase dashboard.
-3. Paste and run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) to create all tables, auth profile triggers, and RLS policies.
-4. Paste and run [`supabase/migrations/002_seed_catalogue.sql`](supabase/migrations/002_seed_catalogue.sql) to seed the 15 genres and initial catalogue books.
-5. Paste and run [`supabase/migrations/003_social_and_subgenres.sql`](supabase/migrations/003_social_and_subgenres.sql) to enable read-only catalogue tags, mutual Friendships, and Reading Rooms (book clubs) with RLS.
-6. Paste and run [`supabase/migrations/004_seed_expanded_catalogue.sql`](supabase/migrations/004_seed_expanded_catalogue.sql), [`supabase/migrations/005_seed_series_and_subgenres.sql`](supabase/migrations/005_seed_series_and_subgenres.sql), [`supabase/migrations/006_seed_more_books_and_blurbs.sql`](supabase/migrations/006_seed_more_books_and_blurbs.sql), and [`supabase/migrations/007_seed_250_books.sql`](supabase/migrations/007_seed_250_books.sql) to seed the full 254-book catalogue with series (Harry Potter, Percy Jackson, Rick Riordan), sub-genres, tropes, 1–2 line blurbs, and secondary genres (e.g. Romantasy).
-7. Paste and run [`supabase/migrations/008_open_library_import.sql`](supabase/migrations/008_open_library_import.sql) to allow searching and importing any book worldwide via the Open Library API while keeping catalogue tags read-only.
+3. **Quickest setup:** Paste and run [`supabase/ALL_IN_ONE_SETUP.sql`](supabase/ALL_IN_ONE_SETUP.sql) in one go (it combines migrations `001` through `009`: schema, RLS policies, mutual friendships, Reading Rooms, 254 seeded books, and Open Library worldwide import RPC).
+   *(Or run `001_initial_schema.sql` through `009_production_rls_polish.sql` individually in order.)*
 
 ### 2. Configure Public Client Credentials
 1. In your Supabase dashboard, go to **Project Settings → API**.

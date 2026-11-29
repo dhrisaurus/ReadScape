@@ -189,8 +189,8 @@ function docToBook(doc) {
 
   const isbn = Array.isArray(doc.isbn) && doc.isbn.length > 0 ? String(doc.isbn[0]).trim() : '';
   const coverUrl = doc.cover_i
-    ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`
-    : (isbn ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-L.jpg` : '');
+    ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg?default=false`
+    : (isbn ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-L.jpg?default=false` : '');
 
   const rawFirst = Array.isArray(doc.first_sentence)
     ? doc.first_sentence[0]
